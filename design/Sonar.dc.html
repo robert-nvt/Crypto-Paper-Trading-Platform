@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail">
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<rect width="100" height="100" rx="18" fill="#05131a"/>
+<circle cx="50" cy="50" r="26" fill="none" stroke="#2ee6a6" stroke-width="2" opacity="0.5"/>
+<circle cx="50" cy="50" r="15" fill="none" stroke="#2ee6a6" stroke-width="2" opacity="0.7"/>
+<circle cx="50" cy="50" r="4" fill="#2ee6a6"/>
+<path d="M50 50 L72 34" stroke="#2ee6a6" stroke-width="2" stroke-linecap="round"/>
+</svg>
+</template>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --bg:#05131a; --bg2:#08191c; --surface:rgba(160,255,235,0.045); --surface2:rgba(160,255,235,0.075);
+    --border:rgba(120,235,210,0.11); --border2:rgba(120,235,210,0.22);
+    --text:#e8fff8; --dim:#86a8a3; --faint:#5d7f79;
+    --accent:#2ee6a6; --accent2:#2dd4ff; --accent3:#ffc24a;
+    --up:#2ee6a6; --down:#ff6b8a; --glow:rgba(46,230,166,0.42);
+    --shadow:0 26px 64px -22px rgba(0,0,0,0.75), 0 2px 0 rgba(255,255,255,0.06) inset;
+    --aur1:rgba(46,230,166,0.32); --aur2:rgba(45,212,255,0.28); --aur3:rgba(255,194,74,0.16);
+  }
+  [data-theme="light"]{
+    --bg:#e9f5f0; --bg2:#f4fbf8; --surface:rgba(255,255,255,0.74); --surface2:rgba(255,255,255,0.93);
+    --border:rgba(10,70,58,0.10); --border2:rgba(10,70,58,0.18);
+    --text:#062019; --dim:#4e6f68; --faint:#7d9890;
+    --accent:#0fb886; --accent2:#1098c4; --accent3:#d99416;
+    --up:#0fb886; --down:#e84d6f; --glow:rgba(15,184,134,0.28);
+    --shadow:0 24px 50px -22px rgba(20,80,65,0.28), 0 1px 0 rgba(255,255,255,0.85) inset;
+    --aur1:rgba(46,230,166,0.26); --aur2:rgba(45,212,255,0.20); --aur3:rgba(255,194,74,0.18);
+  }
+  html,body{background:var(--bg);}
+  ::-webkit-scrollbar{width:10px;height:10px;}
+  ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:8px;border:2px solid transparent;background-clip:padding-box;}
+  ::-webkit-scrollbar-track{background:transparent;}
+  @keyframes auroraDrift{0%{transform:translate(0,0) scale(1);}50%{transform:translate(6%,-4%) scale(1.15);}100%{transform:translate(0,0) scale(1);}}
+  @keyframes auroraDrift2{0%{transform:translate(0,0) scale(1.1);}50%{transform:translate(-7%,5%) scale(1);}100%{transform:translate(0,0) scale(1.1);}}
+  @keyframes spin3d{0%{transform:rotateY(0deg) rotateX(12deg);}100%{transform:rotateY(360deg) rotateX(12deg);}}
+  @keyframes pulseDot{0%,100%{opacity:1;box-shadow:0 0 0 0 var(--up);}50%{opacity:.55;box-shadow:0 0 0 6px rgba(26,217,154,0);}}
+  @keyframes flashIn{0%{opacity:0;transform:translateY(-8px);background:var(--glow);}100%{opacity:1;transform:translateY(0);}}
+  @keyframes glowPulse{0%,100%{box-shadow:0 0 24px -6px var(--glow);}50%{box-shadow:0 0 44px 0 var(--glow);}}
+  @keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+  @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+  @keyframes sonarPing{0%{transform:scale(.32);opacity:.85;}100%{transform:scale(1.85);opacity:0;}}
+  @keyframes sweep{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+  @media (max-width:880px){
+    [data-role="shell"]{grid-template-columns:1fr !important;}
+    [data-role="sidebar"]{display:none !important;}
+    [data-role="mobnav"]{display:flex !important;}
+  }
+  @media (min-width:881px){ [data-role="mobnav"]{display:none !important;} }
+  @media (max-width:1180px){ [data-role="terminal"]{grid-template-columns:1fr 1fr !important;} [data-role="terminal"]>section:first-child{grid-column:1/-1 !important;} }
+  @media (max-width:720px){ [data-role="terminal"]{grid-template-columns:1fr !important;} }
+</style>
+</helmet>
+<div style="{{ rootStyle }}">
+
+  <div aria-hidden="true" style="position:fixed;inset:-20% -10% auto -10%;height:90vh;pointer-events:none;z-index:0;filter:blur(60px);">
+    <div style="position:absolute;top:0;left:8%;width:46vw;height:46vw;border-radius:50%;background:radial-gradient(circle,var(--aur1),transparent 65%);animation:auroraDrift 18s ease-in-out infinite;"></div>
+    <div style="position:absolute;top:-6%;right:6%;width:42vw;height:42vw;border-radius:50%;background:radial-gradient(circle,var(--aur2),transparent 65%);animation:auroraDrift2 22s ease-in-out infinite;"></div>
+    <div style="position:absolute;top:18%;left:42%;width:34vw;height:34vw;border-radius:50%;background:radial-gradient(circle,var(--aur3),transparent 60%);animation:auroraDrift 26s ease-in-out infinite;"></div>
+  </div>
+
+  <header style="position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;padding:14px clamp(16px,3vw,30px);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);background:var(--surface);border-bottom:1px solid var(--border);">
+    <div style="display:flex;align-items:center;gap:12px;cursor:pointer;" onClick="{{ goDash }}">
+      <div style="position:relative;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 72%);border:1px solid var(--border2);display:grid;place-items:center;overflow:hidden;box-shadow:0 6px 18px -5px var(--glow);">
+        <div style="position:absolute;width:62%;height:62%;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);"></div>
+        <div style="position:absolute;width:32%;height:32%;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);"></div>
+        <div style="position:absolute;inset:0;background:conic-gradient(from 0deg,transparent 0deg,color-mix(in srgb,var(--accent) 55%,transparent) 55deg,transparent 90deg);animation:sweep 3s linear infinite;"></div>
+        <div style="width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 9px var(--accent);"></div>
+      </div>
+      <span style="font-weight:800;font-size:19px;letter-spacing:.16em;">SO<span style="color:var(--accent);">N</span>AR</span>
+    </div>
+    <div data-role="mobnav" style="display:none;align-items:center;gap:8px;flex:1;overflow-x:auto;padding:2px;">
+      <button onClick="{{ nav.dashboard.go }}" style="{{ nav.dashboard.mstyle }}">{{ nav.dashboard.label }}</button>
+      <button onClick="{{ nav.news.go }}" style="{{ nav.news.mstyle }}">{{ nav.news.label }}</button>
+      <button onClick="{{ nav.whales.go }}" style="{{ nav.whales.mstyle }}">{{ nav.whales.label }}</button>
+      <button onClick="{{ nav.analysis.go }}" style="{{ nav.analysis.mstyle }}">{{ nav.analysis.label }}</button>
+      <button onClick="{{ nav.paper.go }}" style="{{ nav.paper.mstyle }}">{{ nav.paper.label }}</button>
+      <button onClick="{{ nav.volume.go }}" style="{{ nav.volume.mstyle }}">{{ nav.volume.label }}</button>
+      <button onClick="{{ nav.spreads.go }}" style="{{ nav.spreads.mstyle }}">{{ nav.spreads.label }}</button>
+      <button onClick="{{ nav.leaderboard.go }}" style="{{ nav.leaderboard.mstyle }}">{{ nav.leaderboard.label }}</button>
+      <button onClick="{{ nav.ranking.go }}" style="{{ nav.ranking.mstyle }}">{{ nav.ranking.label }}</button>
+      <button onClick="{{ nav.calculator.go }}" style="{{ nav.calculator.mstyle }}">{{ nav.calculator.label }}</button>
+      <button onClick="{{ nav.payback.go }}" style="{{ nav.payback.mstyle }}">{{ nav.payback.label }}</button>
+      <button onClick="{{ nav.about.go }}" style="{{ nav.about.mstyle }}">{{ nav.about.label }}</button>
+    </div>
+    <div style="flex:1;" data-role="spacer"></div>
+    <div style="display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);font-size:12.5px;color:var(--dim);">
+      <span style="width:8px;height:8px;border-radius:50%;background:var(--up);animation:pulseDot 1.8s ease-in-out infinite;"></span>{{ t.live }}
+    </div>
+    <button onClick="{{ toggleLang }}" style="padding:8px 12px;border-radius:11px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.04em;">{{ langLabel }}</button>
+    <button onClick="{{ toggleTheme }}" style="width:38px;height:38px;border-radius:11px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:16px;cursor:pointer;display:grid;place-items:center;">{{ themeIcon }}</button>
+  </header>
+
+  <div data-role="shell" style="position:relative;z-index:10;display:grid;grid-template-columns:248px 1fr;gap:0;align-items:start;">
+
+    <aside data-role="sidebar" style="position:sticky;top:67px;height:calc(100vh - 67px);overflow-y:auto;padding:20px 14px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--border);">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);padding:6px 12px 10px;">{{ t.discover }}</div>
+      <button onClick="{{ nav.dashboard.go }}" style="{{ nav.dashboard.style }}"><span style="font-size:16px;width:20px;text-align:center;">◈</span><span style="flex:1;">{{ nav.dashboard.label }}</span></button>
+      <button onClick="{{ nav.news.go }}" style="{{ nav.news.style }}"><span style="font-size:16px;width:20px;text-align:center;">📰</span><span style="flex:1;">{{ nav.news.label }}</span></button>
+      <button onClick="{{ nav.whales.go }}" style="{{ nav.whales.style }}"><span style="font-size:16px;width:20px;text-align:center;">🐳</span><span style="flex:1;">{{ nav.whales.label }}</span></button>
+      <button onClick="{{ nav.analysis.go }}" style="{{ nav.analysis.style }}"><span style="font-size:16px;width:20px;text-align:center;">📊</span><span style="flex:1;">{{ nav.analysis.label }}</span></button>
+      <button onClick="{{ nav.paper.go }}" style="{{ nav.paper.style }}"><span style="font-size:16px;width:20px;text-align:center;">🎯</span><span style="flex:1;">{{ nav.paper.label }}</span></button>
+      <button onClick="{{ nav.volume.go }}" style="{{ nav.volume.style }}"><span style="font-size:16px;width:20px;text-align:center;">📈</span><span style="flex:1;">{{ nav.volume.label }}</span></button>
+      <button onClick="{{ nav.spreads.go }}" style="{{ nav.spreads.style }}"><span style="font-size:16px;width:20px;text-align:center;">🌐</span><span style="flex:1;">{{ nav.spreads.label }}</span></button>
+      <button onClick="{{ nav.leaderboard.go }}" style="{{ nav.leaderboard.style }}"><span style="font-size:16px;width:20px;text-align:center;">🏆</span><span style="flex:1;">{{ nav.leaderboard.label }}</span></button>
+      <button onClick="{{ nav.ranking.go }}" style="{{ nav.ranking.style }}"><span style="font-size:16px;width:20px;text-align:center;">⚡</span><span style="flex:1;">{{ nav.ranking.label }}</span><span style="font-size:9px;font-weight:800;letter-spacing:.06em;padding:2px 6px;border-radius:6px;background:var(--accent);color:#04130d;">NEW</span></button>
+      <button onClick="{{ nav.calculator.go }}" style="{{ nav.calculator.style }}"><span style="font-size:16px;width:20px;text-align:center;">🧮</span><span style="flex:1;">{{ nav.calculator.label }}</span></button>
+      <button onClick="{{ nav.payback.go }}" style="{{ nav.payback.style }}"><span style="font-size:16px;width:20px;text-align:center;">💸</span><span style="flex:1;">{{ nav.payback.label }}</span></button>
+      <button onClick="{{ nav.about.go }}" style="{{ nav.about.style }}"><span style="font-size:16px;width:20px;text-align:center;">ℹ️</span><span style="flex:1;">{{ nav.about.label }}</span></button>
+      <div style="margin-top:auto;padding:14px 12px 4px;font-size:11px;color:var(--faint);line-height:1.5;">© 2026 Sonar<br>{{ t.disclaimer }}</div>
+    </aside>
+
+    <main style="min-width:0;padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;gap:22px;">
+      <!-- DASHBOARD -->
+      <sc-if value="{{ isDash }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:22px;">
+
+        <section style="position:relative;overflow:hidden;border-radius:26px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:var(--shadow);padding:clamp(24px,3vw,40px);display:flex;gap:30px;align-items:center;flex-wrap:wrap;">
+          <div style="flex:1;min-width:280px;">
+            <div style="display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);font-size:12px;color:var(--accent);font-weight:600;margin-bottom:16px;">⚡ {{ t.realtime }}</div>
+            <h1 style="font-size:clamp(28px,4vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:14px;">{{ t.heroTitle }}</h1>
+            <p style="font-size:clamp(14px,1.5vw,17px);color:var(--dim);line-height:1.55;max-width:46ch;margin-bottom:22px;">{{ t.heroSub }}</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <button onClick="{{ goPaper }}" style="padding:13px 22px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent3));color:#fff;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 12px 30px -8px var(--glow);">{{ t.tryPaper }} →</button>
+              <button onClick="{{ goWhales }}" style="padding:13px 22px;border-radius:14px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;">🐳 {{ t.whales }}</button>
+            </div>
+          </div>
+          <div style="flex:0 0 auto;display:grid;place-items:center;width:230px;height:230px;position:relative;">
+            <div style="position:absolute;width:188px;height:188px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);animation:sonarPing 3.2s ease-out infinite;"></div>
+            <div style="position:absolute;width:188px;height:188px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent2) 50%,transparent);animation:sonarPing 3.2s ease-out infinite 1.6s;"></div>
+            <div style="position:relative;width:154px;height:154px;border-radius:50%;background:radial-gradient(circle at 38% 32%,color-mix(in srgb,var(--accent) 32%,#06140f),#06140f 72%);border:1px solid var(--border2);box-shadow:0 0 54px -8px var(--glow),0 32px 52px -20px rgba(0,0,0,.65),inset 0 2px 16px rgba(255,255,255,.08);overflow:hidden;display:grid;place-items:center;">
+              <div style="position:absolute;width:72%;height:72%;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);"></div>
+              <div style="position:absolute;width:42%;height:42%;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 34%,transparent);"></div>
+              <div style="position:absolute;width:1px;height:100%;background:color-mix(in srgb,var(--accent) 22%,transparent);"></div>
+              <div style="position:absolute;width:100%;height:1px;background:color-mix(in srgb,var(--accent) 22%,transparent);"></div>
+              <div style="position:absolute;inset:0;background:conic-gradient(from 0deg,transparent 0deg,color-mix(in srgb,var(--accent) 42%,transparent) 50deg,transparent 80deg);animation:sweep 4s linear infinite;"></div>
+              <div style="position:absolute;width:8px;height:8px;border-radius:50%;background:var(--accent3);top:33%;left:61%;box-shadow:0 0 9px var(--accent3);animation:pulseDot 2s ease-in-out infinite;"></div>
+              <div style="position:absolute;width:6px;height:6px;border-radius:50%;background:var(--down);top:63%;left:37%;box-shadow:0 0 9px var(--down);animation:pulseDot 2.4s ease-in-out infinite;"></div>
+              <div style="width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 15px var(--accent);"></div>
+            </div>
+          </div>
+        </section>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;">
+
+          <section style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;">
+            <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+              <div style="border-radius:18px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:16px 18px;box-shadow:var(--shadow);">
+                <div style="font-size:12px;color:var(--dim);margin-bottom:8px;">{{ s.label }}</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:23px;font-weight:700;letter-spacing:-.01em;">{{ s.value }}</div>
+                <div style="font-size:12px;font-weight:600;margin-top:4px;color:{{ s.col }};">{{ s.delta }}</div>
+              </div>
+            </sc-for>
+          </section>
+
+          <section style="border-radius:22px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:22px;box-shadow:var(--shadow);">
+            <div style="font-size:15px;font-weight:700;margin-bottom:4px;">{{ t.dominance }}</div>
+            <div style="font-size:12px;color:var(--dim);margin-bottom:18px;">{{ t.mcShare }}</div>
+            <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
+              <div style="position:relative;width:150px;height:150px;border-radius:50%;background:{{ domGradient }};display:grid;place-items:center;box-shadow:0 0 36px -10px var(--glow);">
+                <div style="width:104px;height:104px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;text-align:center;border:1px solid var(--border);">
+                  <div><div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;color:var(--accent);">{{ domBtc }}%</div><div style="font-size:11px;color:var(--dim);">BTC Dom</div></div>
+                </div>
+              </div>
+              <div style="flex:1;min-width:130px;display:flex;flex-direction:column;gap:12px;">
+                <sc-for list="{{ domLegend }}" as="d" hint-placeholder-count="3">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <span style="width:11px;height:11px;border-radius:3px;background:{{ d.col }};"></span>
+                    <span style="flex:1;font-size:13px;color:var(--dim);">{{ d.name }}</span>
+                    <span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;">{{ d.pct }}%</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </section>
+
+          <section style="border-radius:22px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:22px;box-shadow:var(--shadow);">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;">
+              <div style="font-size:15px;font-weight:700;">{{ t.heatmap }}</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);">BTCUSDT {{ priceFmt }}</div>
+            </div>
+            <div style="font-size:12px;color:var(--dim);margin-bottom:16px;display:flex;gap:14px;"><span style="color:var(--up);">● {{ t.longLiq }}</span><span style="color:var(--down);">● {{ t.shortLiq }}</span></div>
+            <div style="display:flex;align-items:center;gap:2px;height:128px;">
+              <sc-for list="{{ heatmap }}" as="h" hint-placeholder-count="40">
+                <div style="flex:1;display:flex;flex-direction:column;justify-content:center;height:100%;gap:2px;">
+                  <div style="flex:1;display:flex;align-items:flex-end;"><div style="width:100%;height:{{ h.shortH }};background:linear-gradient(180deg,var(--down),transparent);border-radius:2px 2px 0 0;opacity:{{ h.shortO }};"></div></div>
+                  <div style="flex:1;display:flex;align-items:flex-start;"><div style="width:100%;height:{{ h.longH }};background:linear-gradient(0deg,var(--up),transparent);border-radius:0 0 2px 2px;opacity:{{ h.longO }};"></div></div>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+
+          <section style="border-radius:22px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:22px;box-shadow:var(--shadow);">
+            <div style="font-size:15px;font-weight:700;margin-bottom:18px;">{{ t.lsRatio }}</div>
+            <div style="display:flex;flex-direction:column;gap:15px;">
+              <sc-for list="{{ ls }}" as="r" hint-placeholder-count="6">
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span style="font-weight:600;font-family:'JetBrains Mono',monospace;">{{ r.sym }}</span><span style="color:var(--dim);font-family:'JetBrains Mono',monospace;"><span style="color:var(--up);">{{ r.long }}%</span> / <span style="color:var(--down);">{{ r.short }}%</span></span></div>
+                  <div style="height:8px;border-radius:5px;overflow:hidden;display:flex;background:var(--down);">
+                    <div style="width:{{ r.longW }};background:linear-gradient(90deg,var(--up),#0fb87f);"></div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+
+          <section style="border-radius:22px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:22px;box-shadow:var(--shadow);">
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px;">{{ t.fundingT }}</div>
+            <div style="display:grid;grid-template-columns:1fr auto auto;gap:10px 14px;font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;"><span>{{ t.symbol }}</span><span style="text-align:right;">{{ t.rate }}</span><span style="text-align:right;">{{ t.next }}</span></div>
+            <div style="display:flex;flex-direction:column;gap:2px;">
+              <sc-for list="{{ funding }}" as="f" hint-placeholder-count="6">
+                <div style="display:grid;grid-template-columns:1fr auto auto;gap:10px 14px;align-items:center;padding:9px 0;border-top:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:13px;">
+                  <span style="font-weight:600;">{{ f.sym }}</span>
+                  <span style="text-align:right;font-weight:600;color:{{ f.col }};">{{ f.rateFmt }}</span>
+                  <span style="text-align:right;color:var(--dim);font-size:12px;">{{ f.nextFmt }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+
+          <section style="border-radius:22px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:22px;box-shadow:var(--shadow);">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;"><span style="width:8px;height:8px;border-radius:50%;background:var(--down);animation:pulseDot 1.6s ease-in-out infinite;"></span><div style="font-size:15px;font-weight:700;">{{ t.liqFeed }}</div></div>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <sc-for list="{{ liqFmt }}" as="l" hint-placeholder-count="7">
+                <div style="display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;border:1px solid {{ l.brd }};background:{{ l.bg }};animation:flashIn .5s ease;">
+                  <span style="font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;background:{{ l.tagBg }};color:{{ l.tagCol }};text-transform:uppercase;letter-spacing:.04em;">{{ l.side }}</span>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;flex:1;">{{ l.sym }}</span>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim);">{{ l.exch }}</span>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:{{ l.tagCol }};min-width:54px;text-align:right;">{{ l.usd }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+
+          <section style="border-radius:22px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:22px;box-shadow:var(--shadow);">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;"><span style="font-size:17px;">🐳</span><div style="font-size:15px;font-weight:700;">{{ t.whaleAlert }}</div></div>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <sc-for list="{{ whalesFmt }}" as="w" hint-placeholder-count="7">
+                <div style="display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;border:1px solid {{ w.brd }};background:{{ w.bg }};animation:flashIn .5s ease;">
+                  <span style="font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;background:{{ w.tagBg }};color:{{ w.tagCol }};text-transform:uppercase;letter-spacing:.04em;">{{ w.side }}</span>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;flex:1;">{{ w.sym }}</span>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim);">{{ w.exch }}</span>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:{{ w.tagCol }};min-width:54px;text-align:right;">{{ w.usd }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+
+        </div>
+
+        <section style="border-radius:22px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:clamp(22px,3vw,34px);box-shadow:var(--shadow);">
+          <h2 style="font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px;">{{ t.faqTitle }}</h2>
+          <p style="font-size:14px;color:var(--dim);margin-bottom:24px;max-width:60ch;">{{ t.faqSub }}</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
+            <sc-for list="{{ faq }}" as="q" hint-placeholder-count="4">
+              <div style="border-radius:16px;border:1px solid var(--border);background:var(--surface2);padding:18px 20px;">
+                <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;"><span style="font-size:18px;">{{ q.icon }}</span><h3 style="font-size:15px;font-weight:700;">{{ q.q }}</h3></div>
+                <p style="font-size:13.5px;color:var(--dim);line-height:1.6;">{{ q.a }}</p>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </div>
+      </sc-if>
+
+      <!-- WHALE ALERT -->
+      <sc-if value="{{ isWhales }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Whale Alert" style="display:flex;flex-direction:column;gap:18px;">
+        <div><h1 style="font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;">🐳 {{ t.whalesTitle }}</h1><p style="color:var(--dim);margin-top:6px;font-size:15px;">{{ t.whalesSub }}</p></div>
+        <div style="display:flex;gap:24px;overflow-x:auto;border-bottom:1px solid var(--border);">
+          <button onClick="{{ whale.setTransfers }}" style="{{ whale.tStyleTransfers }}">{{ t.wTransfers }}</button>
+          <button onClick="{{ whale.setTaker }}" style="{{ whale.tStyleTaker }}">{{ t.wTaker }}</button>
+          <button onClick="{{ whale.setLimit }}" style="{{ whale.tStyleLimit }}">{{ t.wLimit }}</button>
+          <button onClick="{{ whale.setHoldings }}" style="{{ whale.tStyleHoldings }}">{{ t.wHoldings }}</button>
+        </div>
+        <div>{{ whale.filtersEl }}</div>
+        <div style="border-radius:18px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow);overflow:hidden;">
+          <div style="max-height:560px;overflow-y:auto;">{{ whale.panelEl }}</div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- PAPER TRADING TERMINAL -->
+      <sc-if value="{{ isPaper }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Paper Trading" style="display:flex;flex-direction:column;gap:12px;">
+
+        <div style="display:flex;align-items:center;gap:22px;overflow-x:auto;padding:10px 16px;border-radius:14px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);">
+          <sc-for list="{{ term.tickers }}" as="tk" hint-placeholder-count="8">
+            <div style="display:flex;align-items:center;gap:7px;white-space:nowrap;flex:0 0 auto;">
+              <span style="font-size:12px;font-weight:700;">{{ tk.s }}</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim);">{{ tk.pFmt }}</span>
+              <span style="{{ tk.chStyle }}">{{ tk.chFmt }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:26px;flex-wrap:wrap;padding:14px 18px;border-radius:14px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--accent3),#f7931a);display:grid;place-items:center;font-size:14px;">₿</span>
+            <span style="font-size:16px;font-weight:800;">BTCUSDT</span>
+            <span style="font-size:9px;font-weight:800;letter-spacing:.08em;padding:3px 7px;border-radius:6px;background:var(--surface2);color:var(--accent);text-transform:uppercase;">{{ t.perp }}</span>
+          </div>
+          <div><div style="font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;">{{ t.markPrice }}</div><div style="{{ term.markStyle }}">{{ term.markPrice }}</div></div>
+          <div><div style="font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;">{{ t.h24change }}</div><div style="{{ term.chgStyle }}">{{ term.chgFmt }}</div></div>
+          <div><div style="font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;">{{ t.h24high }}</div><div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;">{{ term.h24high }}</div></div>
+          <div><div style="font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;">{{ t.h24low }}</div><div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;">{{ term.h24low }}</div></div>
+          <div><div style="font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;">{{ t.h24vol }}</div><div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;">{{ term.h24vol }}</div></div>
+          <div style="margin-left:auto;text-align:right;"><div style="font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;">{{ t.fundingCd }}</div><div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:var(--accent3);">{{ term.funding }} · {{ term.countdown }}</div></div>
+        </div>
+
+        <div data-role="terminal" style="display:grid;grid-template-columns:minmax(0,1fr) 272px 300px;gap:12px;align-items:stretch;">
+
+          <section style="border-radius:16px;border:1px solid var(--border);background:var(--surface);overflow:hidden;min-width:0;box-shadow:var(--shadow);display:flex;flex-direction:column;">
+            <div ref="{{ term.chartRef }}" style="flex:1;min-height:460px;width:100%;"></div>
+          </section>
+
+          <section style="border-radius:16px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:14px;display:flex;flex-direction:column;box-shadow:var(--shadow);">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+              <span style="font-size:13px;font-weight:700;">{{ t.orderBook }}</span>
+              <span style="font-size:10px;color:var(--accent);font-family:'JetBrains Mono',monospace;margin-left:auto;">{{ term.bookSrc }}</span>
+              <select value="{{ term.bookGroup }}" onChange="{{ term.setGroup }}" style="font-family: 'JetBrains Mono',monospace; font-size: 11px; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 4px 6px; cursor: pointer; outline: none; background-color: #52E9C913">
+                <option value="0.1" style="background:#0b201b;color:#e8fff8;">0.1</option>
+                <option value="1" style="background:#0b201b;color:#e8fff8;">1</option>
+                <option value="5" style="background:#0b201b;color:#e8fff8;">5</option>
+                <option value="10" style="background:#0b201b;color:#e8fff8;">10</option>
+                <option value="25" style="background:#0b201b;color:#e8fff8;">25</option>
+                <option value="50" style="background:#0b201b;color:#e8fff8;">50</option>
+                <option value="100" style="background:#0b201b;color:#e8fff8;">100</option>
+                <option value="500" style="background:#0b201b;color:#e8fff8;">500</option>
+                <option value="1000" style="background:#0b201b;color:#e8fff8;">1000</option>
+              </select>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;"><span>{{ t.priceLbl }}</span><span style="text-align:right;">{{ t.sizeLbl }}</span><span style="text-align:right;">Sum</span></div>
+            <div style="display:flex;flex-direction:column;gap:1px;">
+              <sc-for list="{{ term.asks }}" as="a" hint-placeholder-count="13">
+                <div style="position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;font-family:'JetBrains Mono',monospace;font-size:11px;padding:2.5px 0;overflow:hidden;border-radius:3px;">
+                  <div style="{{ a.barStyle }}"></div>
+                  <span style="position:relative;color:var(--down);">{{ a.prFmt }}</span>
+                  <span style="position:relative;text-align:right;color:var(--dim);">{{ a.szFmt }}</span>
+                  <span style="position:relative;text-align:right;color:var(--faint);">{{ a.sumFmt }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="padding:8px 0;margin:3px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);"><span style="{{ term.midStyle }}">{{ term.mid }}</span></div>
+            <div style="display:flex;flex-direction:column;gap:1px;">
+              <sc-for list="{{ term.bids }}" as="b" hint-placeholder-count="13">
+                <div style="position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;font-family:'JetBrains Mono',monospace;font-size:11px;padding:2.5px 0;overflow:hidden;border-radius:3px;">
+                  <div style="{{ b.barStyle }}"></div>
+                  <span style="position:relative;color:var(--up);">{{ b.prFmt }}</span>
+                  <span style="position:relative;text-align:right;color:var(--dim);">{{ b.szFmt }}</span>
+                  <span style="position:relative;text-align:right;color:var(--faint);">{{ b.sumFmt }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+
+          <section style="border-radius:16px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:16px;display:flex;flex-direction:column;gap:13px;box-shadow:var(--shadow);">
+            <div style="display:flex;gap:8px;">
+              <span style="flex:1;padding:8px;border-radius:9px;background:var(--surface2);border:1px solid var(--border);text-align:center;font-size:12.5px;font-weight:600;">{{ term.marginMode }}</span>
+              <span style="flex:1;padding:8px;border-radius:9px;background:var(--surface2);border:1px solid var(--border);text-align:center;font-size:12.5px;font-weight:700;color:var(--accent);">{{ term.levBadge }}</span>
+            </div>
+            <div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-bottom:6px;"><span>{{ t.leverage }}</span><span style="font-family:'JetBrains Mono',monospace;color:var(--accent);font-weight:700;">{{ term.levBadge }}</span></div><input type="range" min="1" max="125" value="{{ term.lev }}" onInput="{{ term.setLev }}" style="width:100%;accent-color:var(--accent);height:4px;cursor:pointer;"></div>
+            <div style="display:flex;border-bottom:1px solid var(--border);">
+              <button onClick="{{ term.setOpen }}" style="{{ term.openTabStyle }}">{{ t.openTab }}</button>
+              <button onClick="{{ term.setClose }}" style="{{ term.closeTabStyle }}">{{ t.closeTab }}</button>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button onClick="{{ term.setLimitType }}" style="{{ term.limitStyle }}">{{ t.limit }}</button>
+              <button onClick="{{ term.setMarketType }}" style="{{ term.marketStyle }}">{{ t.market }}</button>
+            </div>
+            <div><div style="font-size:11px;color:var(--dim);margin-bottom:5px;">{{ t.priceLbl }} (USDT)</div><div style="display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);"><span style="font-size:9px;font-weight:700;padding:2px 5px;border-radius:5px;background:var(--accent);color:#04140f;">BBO</span><input type="number" value="{{ term.limitPrice }}" onInput="{{ term.setLimit }}" style="flex:1;padding:11px 0;border:none;background:transparent;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:14px;text-align:right;outline:none;min-width:0;"></div></div>
+            <div><div style="font-size:11px;color:var(--dim);margin-bottom:5px;">{{ t.qtyLbl }} (BTC)</div><input type="number" value="{{ term.qty }}" onInput="{{ term.setQty }}" style="width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:14px;text-align:right;outline:none;"></div>
+            <div><input type="range" min="0" max="100" value="{{ term.pct }}" onInput="{{ term.setPct }}" style="width:100%;accent-color:var(--accent);height:4px;cursor:pointer;"><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--faint);font-family:'JetBrains Mono',monospace;margin-top:4px;"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:var(--dim);">{{ t.available }}</span><span style="font-family:'JetBrains Mono',monospace;font-weight:600;">{{ term.avail }}</span></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div style="border:1px solid var(--border);border-radius:10px;padding:9px 10px;font-size:10.5px;display:flex;flex-direction:column;gap:3px;">
+                <div style="color:var(--up);font-weight:700;margin-bottom:2px;">{{ t.longDetails }}</div>
+                <div style="display:flex;justify-content:space-between;color:var(--dim);"><span>{{ t.cost }}</span><span style="font-family:'JetBrains Mono',monospace;color:var(--text);">{{ term.cost }}</span></div>
+                <div style="display:flex;justify-content:space-between;color:var(--dim);"><span>{{ t.maxLbl }}</span><span style="font-family:'JetBrains Mono',monospace;color:var(--text);">{{ term.maxQty }}</span></div>
+                <div style="display:flex;justify-content:space-between;color:var(--dim);"><span>{{ t.estLiq }}</span><span style="font-family:'JetBrains Mono',monospace;color:var(--down);">{{ term.liqLong }}</span></div>
+              </div>
+              <div style="border:1px solid var(--border);border-radius:10px;padding:9px 10px;font-size:10.5px;display:flex;flex-direction:column;gap:3px;">
+                <div style="color:var(--down);font-weight:700;margin-bottom:2px;">{{ t.shortDetails }}</div>
+                <div style="display:flex;justify-content:space-between;color:var(--dim);"><span>{{ t.cost }}</span><span style="font-family:'JetBrains Mono',monospace;color:var(--text);">{{ term.cost }}</span></div>
+                <div style="display:flex;justify-content:space-between;color:var(--dim);"><span>{{ t.maxLbl }}</span><span style="font-family:'JetBrains Mono',monospace;color:var(--text);">{{ term.maxQty }}</span></div>
+                <div style="display:flex;justify-content:space-between;color:var(--dim);"><span>{{ t.estLiq }}</span><span style="font-family:'JetBrains Mono',monospace;color:var(--down);">{{ term.liqShort }}</span></div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button onClick="{{ term.buyLong }}" style="padding:14px;border-radius:12px;border:none;background:var(--up);color:#04140f;font-family:inherit;font-weight:800;font-size:13.5px;cursor:pointer;box-shadow:0 10px 24px -10px var(--up);">{{ t.buyLong }}</button>
+              <button onClick="{{ term.sellShort }}" style="padding:14px;border-radius:12px;border:none;background:var(--down);color:#fff;font-family:inherit;font-weight:800;font-size:13.5px;cursor:pointer;box-shadow:0 10px 24px -10px var(--down);">{{ t.sellShort }}</button>
+            </div>
+          </section>
+        </div>
+
+        <section style="border-radius:16px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:16px;box-shadow:var(--shadow);">
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:12px;">
+            <span style="font-size:13px;font-weight:700;color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:6px;">{{ t.openPositions }} ({{ term.posCount }})</span>
+            <span style="font-size:13px;font-weight:600;color:var(--dim);">{{ t.openOrders }} (0)</span>
+            <button onClick="{{ term.reset }}" style="margin-left:auto;font-size:11px;color:var(--dim);background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:6px 11px;cursor:pointer;font-family:inherit;">↻ {{ t.reset }}</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <div style="min-width:780px;display:grid;grid-template-columns:1.5fr 1fr 1.1fr 1.1fr 1.1fr 1.1fr 1.4fr 1.1fr;gap:10px;font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.05em;padding-bottom:10px;border-bottom:1px solid var(--border);">
+              <span>{{ t.symbol }}</span><span style="text-align:right;">{{ t.sizeLbl }}</span><span style="text-align:right;">{{ t.entryPrice }}</span><span style="text-align:right;">{{ t.markPrice }}</span><span style="text-align:right;">{{ t.liqPrice }}</span><span style="text-align:right;">{{ t.marginLbl }}</span><span style="text-align:right;">{{ t.pnl }} (ROE%)</span><span style="text-align:right;">{{ t.action }}</span>
+            </div>
+            <sc-if value="{{ term.hasPos }}" hint-placeholder-val="{{ false }}">
+              <div style="min-width:780px;display:grid;grid-template-columns:1.5fr 1fr 1.1fr 1.1fr 1.1fr 1.1fr 1.4fr 1.1fr;gap:10px;align-items:center;padding:14px 0;">
+                <span style="display:flex;align-items:center;gap:8px;"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;">BTCUSDT</span><span style="{{ term.posRow.sideBadge }}">{{ term.posRow.sideLabel }} {{ term.posRow.lev }}</span></span>
+                <span style="{{ term.posRow.sizeStyle }};text-align:right;">{{ term.posRow.sizeSigned }}</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:12.5px;text-align:right;">{{ term.posRow.entry }}</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:12.5px;text-align:right;color:var(--accent);">{{ term.posRow.mark }}</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:12.5px;text-align:right;color:var(--accent3);">{{ term.posRow.liq }}</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:12.5px;text-align:right;">{{ term.posRow.margin }}</span>
+                <span style="text-align:right;line-height:1.35;"><span style="{{ term.posRow.pnlStyle }}">{{ term.posRow.pnlUsd }}</span><br><span style="{{ term.posRow.pnlStyle }}">{{ term.posRow.roe }}</span></span>
+                <span style="text-align:right;"><button onClick="{{ term.closePos }}" style="font-size:11px;padding:7px 12px;border-radius:8px;border:1px solid var(--down);background:color-mix(in srgb,var(--down) 12%,transparent);color:var(--down);font-family:inherit;font-weight:700;cursor:pointer;">{{ t.mktClose }}</button></span>
+              </div>
+            </sc-if>
+            <sc-if value="{{ term.noPos }}" hint-placeholder-val="{{ true }}">
+              <div style="padding:40px;text-align:center;color:var(--dim);font-size:13px;">{{ t.noPos2 }}</div>
+            </sc-if>
+          </div>
+        </section>
+      </div>
+      </sc-if>
+
+      <!-- CALCULATOR -->
+      <sc-if value="{{ isCalc }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div><h1 style="font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;">🧮 {{ t.calcTitle }}</h1><p style="color:var(--dim);margin-top:6px;font-size:15px;">{{ t.calcSub }}</p></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:start;">
+          <section style="border-radius:22px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;gap:8px;">
+              <button onClick="{{ calc.pickLong }}" style="{{ calc.longStyle }}">Long</button>
+              <button onClick="{{ calc.pickShort }}" style="{{ calc.shortStyle }}">Short</button>
+            </div>
+            <label style="display:block;"><span style="font-size:12px;color:var(--dim);display:block;margin-bottom:6px;">{{ t.entryPrice }}</span><input type="number" value="{{ calc.entry }}" onInput="{{ calc.setEntry }}" style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:15px;"></label>
+            <label style="display:block;"><span style="font-size:12px;color:var(--dim);display:block;margin-bottom:6px;">{{ t.targetPrice }}</span><input type="number" value="{{ calc.target }}" onInput="{{ calc.setTarget }}" style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:15px;"></label>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-bottom:7px;"><span>{{ t.leverage }}</span><span style="font-family:'JetBrains Mono',monospace;color:var(--accent);font-weight:700;">{{ calc.lev }}x</span></div><input type="range" min="1" max="125" value="{{ calc.lev }}" onInput="{{ calc.setLev }}" style="width:100%;accent-color:var(--accent);height:5px;cursor:pointer;"></div>
+            <label style="display:block;"><span style="font-size:12px;color:var(--dim);display:block;margin-bottom:6px;">{{ t.marginUSD }}</span><input type="number" value="{{ calc.margin }}" onInput="{{ calc.setMargin }}" style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:15px;"></label>
+          </section>
+          <section style="border-radius:22px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;">
+            <div style="font-size:13px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em;">{{ t.result }}</div>
+            <div style="text-align:center;padding:14px 0;border-radius:16px;background:var(--surface2);border:1px solid var(--border);"><div style="font-size:12px;color:var(--dim);">{{ t.estPnl }} · {{ t.roe }} {{ calc.roe }}</div><div style="{{ calc.pnlStyle }}">{{ calc.pnlFmt }}</div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-family:'JetBrains Mono',monospace;">
+              <div style="background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:13px 15px;"><div style="font-size:11px;color:var(--down);font-family:'Sora';">{{ t.liqPrice }}</div><div style="font-size:18px;font-weight:700;color:var(--down);">{{ calc.liqFmt }}</div></div>
+              <div style="background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:13px 15px;"><div style="font-size:11px;color:var(--dim);font-family:'Sora';">{{ t.posValue }}</div><div style="font-size:18px;font-weight:700;">{{ calc.posVal }}</div></div>
+            </div>
+          </section>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- NEWS -->
+      <sc-if value="{{ isNews }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div><h1 style="font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;">📰 {{ t.newsTitle }}</h1><p style="color:var(--dim);margin-top:6px;font-size:15px;">{{ t.newsSub }}</p></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;">
+          <sc-for list="{{ news }}" as="n" hint-placeholder-count="8">
+            <div style="border-radius:18px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:transform .15s;" style-hover="transform:translateY(-3px);">
+              <div style="display:flex;align-items:center;gap:9px;"><span style="font-size:11px;font-weight:700;padding:4px 9px;border-radius:7px;background:{{ n.tagBg }};color:{{ n.tagCol }};text-transform:uppercase;letter-spacing:.04em;">{{ n.tagLabel }}</span><span style="font-size:12px;color:var(--dim);font-weight:600;">{{ n.src }}</span><span style="font-size:12px;color:var(--faint);margin-left:auto;">{{ n.time }}</span></div>
+              <h3 style="font-size:16px;font-weight:700;line-height:1.35;text-wrap:pretty;">{{ n.title }}</h3>
+              <span style="font-size:13px;color:var(--accent);font-weight:600;margin-top:auto;">{{ t.readMore }} →</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- MARKET ANALYSIS -->
+      <sc-if value="{{ isAnalysis }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div><h1 style="font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;">📊 {{ t.analysisTitle }}</h1><p style="color:var(--dim);margin-top:6px;font-size:15px;">{{ t.analysisSub }}</p></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;">
+          <sc-for list="{{ indicators }}" as="i" hint-placeholder-count="4">
+            <div style="border-radius:18px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:20px;box-shadow:var(--shadow);">
+              <div style="font-size:12px;color:var(--dim);margin-bottom:8px;">{{ i.label }}</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;color:{{ i.col }};">{{ i.value }}</div>
+              <div style="font-size:12px;color:var(--faint);margin-top:4px;">{{ i.sub }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:18px;align-items:stretch;">
+          <section style="border-radius:22px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;min-width:0;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;"><div style="font-size:15px;font-weight:700;">BTCUSDT · 1H · <span style="color:var(--accent3);">MA20</span></div><div style="font-family:'JetBrains Mono',monospace;color:var(--accent);font-weight:700;">{{ priceFmt }}</div></div>
+            <canvas ref="{{ areaRef }}" style="width:100%;height:250px;display:block;border-radius:14px;background:var(--surface2);border:1px solid var(--border);"></canvas>
+          </section>
+          <section style="border-radius:22px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:24px;box-shadow:var(--shadow);">
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px;">{{ t.analysisTitle }} · S/R</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <sc-for list="{{ levels }}" as="l" hint-placeholder-count="5">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:11px;background:{{ l.bg }};border:1px solid {{ l.brd }};font-family:'JetBrains Mono',monospace;"><span style="font-weight:700;color:{{ l.col }};">{{ l.k }}</span><span style="font-weight:600;color:{{ l.col }};">{{ l.v }}</span></div>
+              </sc-for>
+            </div>
+          </section>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;">
+          <section style="border-radius:22px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:24px;box-shadow:var(--shadow);">
+            <div style="font-size:15px;font-weight:700;margin-bottom:14px;">{{ t.volume24 }} · 1H</div>
+            <canvas ref="{{ volRef }}" style="width:100%;height:170px;display:block;"></canvas>
+          </section>
+          <section style="border-radius:22px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:24px;box-shadow:var(--shadow);">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;"><span style="font-size:15px;font-weight:700;">RSI (14)</span><span style="font-family:'JetBrains Mono',monospace;color:var(--accent2);font-weight:700;">{{ rsiVal }}</span></div>
+            <canvas ref="{{ rsiRef }}" style="width:100%;height:170px;display:block;"></canvas>
+          </section>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- VOLUME -->
+      <sc-if value="{{ isVolume }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div><h1 style="font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;">📈 {{ t.volumeTitle }}</h1><p style="color:var(--dim);margin-top:6px;font-size:15px;">{{ t.volumeSub }}</p></div>
+        <section style="border-radius:22px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:24px;box-shadow:var(--shadow);">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px;"><div style="font-size:15px;font-weight:700;">{{ t.exchangeL }} · {{ t.volume24 }}</div><div style="font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:var(--accent);">{{ volTotalFmt }}</div></div>
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <sc-for list="{{ volume }}" as="v" hint-placeholder-count="6">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px;"><span style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;"><span style="width:20px;height:20px;border-radius:6px;background:{{ v.lb }};color:{{ v.lf }};font-size:11px;font-weight:800;display:grid;place-items:center;flex:0 0 auto;">{{ v.ll }}</span>{{ v.name }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px;"><span style="color:var(--dim);">{{ v.volFmt }}</span> &nbsp;<span style="color:{{ v.col }};font-weight:600;">{{ v.change }}</span></span></div>
+                <div style="height:12px;border-radius:7px;background:var(--surface2);overflow:hidden;"><div style="height:100%;width:{{ v.shareW }};background:linear-gradient(90deg,var(--accent),var(--accent3));border-radius:7px;"></div></div>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </div>
+      </sc-if>
+
+      <!-- GLOBAL SPREADS -->
+      <sc-if value="{{ isSpreads }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div><h1 style="font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;">🌐 {{ t.spreadsTitle }}</h1><p style="color:var(--dim);margin-top:6px;font-size:15px;">{{ t.spreadsSub }}</p></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;">
+          <div style="border-radius:16px;border:1px solid var(--border);background:var(--surface);padding:18px;box-shadow:var(--shadow);"><div style="font-size:12px;color:var(--dim);">Spread %</div><div style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:var(--accent2);">{{ spreadGap }}</div></div>
+          <div style="border-radius:16px;border:1px solid var(--border);background:var(--surface);padding:18px;box-shadow:var(--shadow);"><div style="font-size:12px;color:var(--dim);">Spread USD</div><div style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;">{{ spreadAbs }}</div></div>
+        </div>
+        <section style="border-radius:22px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--shadow);overflow:hidden;">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:14px 22px;font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.07em;border-bottom:1px solid var(--border);"><span>{{ t.exchangeL }}</span><span style="text-align:right;">BTCUSDT</span><span style="text-align:right;">{{ t.change }}</span></div>
+          <sc-for list="{{ spreads }}" as="s" hint-placeholder-count="5">
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:14px 22px;align-items:center;border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace;">
+              <span style="display:flex;align-items:center;gap:8px;font-weight:600;font-family:'Sora';"><span style="width:20px;height:20px;border-radius:6px;background:{{ s.lb }};color:{{ s.lf }};font-size:11px;font-weight:800;display:grid;place-items:center;flex:0 0 auto;">{{ s.ll }}</span>{{ s.exch }}</span>
+              <span style="text-align:right;font-weight:700;color:{{ s.col }};">{{ s.price }}</span>
+              <span style="text-align:right;color:{{ s.col }};font-size:12px;">{{ s.mark }}</span>
+            </div>
+          </sc-for>
+        </section>
+      </div>
+      </sc-if>
+
+      <!-- LEADERBOARD -->
+      <sc-if value="{{ isLeaderboard }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div><h1 style="font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;">🏆 {{ t.leaderboardTitle }}</h1><p style="color:var(--dim);margin-top:6px;font-size:15px;">{{ t.leaderboardSub }}</p></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:end;">
+          <sc-for list="{{ podium }}" as="p" hint-placeholder-count="3">
+            <div style="border-radius:18px;border:1px solid var(--border2);background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:20px 16px;box-shadow:var(--shadow);text-align:center;margin-top:{{ p.podOffset }};">
+              <div style="font-size:30px;margin-bottom:8px;">{{ p.badge }}</div>
+              <div style="width:48px;height:48px;border-radius:14px;margin:0 auto 10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent3));color:#fff;font-weight:800;font-size:16px;">{{ p.initials }}</div>
+              <div style="font-weight:700;font-size:14px;">{{ p.name }}</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:800;color:var(--up);margin-top:6px;">{{ p.roi }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <section style="border-radius:22px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--shadow);overflow:hidden;">
+          <div style="display:grid;grid-template-columns:50px 1fr 1fr 1fr 1fr;gap:12px;padding:14px 22px;font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.07em;border-bottom:1px solid var(--border);"><span>{{ t.rank }}</span><span>{{ t.trader }}</span><span style="text-align:right;">{{ t.roi }}</span><span style="text-align:right;">{{ t.winRate }}</span><span style="text-align:right;">{{ t.trades }}</span></div>
+          <sc-for list="{{ leaders }}" as="l" hint-placeholder-count="10">
+            <div style="display:grid;grid-template-columns:50px 1fr 1fr 1fr 1fr;gap:12px;padding:13px 22px;align-items:center;border-bottom:1px solid var(--border);">
+              <span style="font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--dim);">{{ l.badge }}</span>
+              <span style="display:flex;align-items:center;gap:10px;"><span style="width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--border);font-weight:700;font-size:12px;">{{ l.initials }}</span><span style="font-weight:600;font-size:14px;">{{ l.name }}</span></span>
+              <span style="font-family:'JetBrains Mono',monospace;text-align:right;font-weight:700;color:var(--up);">{{ l.roi }}</span>
+              <span style="font-family:'JetBrains Mono',monospace;text-align:right;color:var(--dim);">{{ l.win }}</span>
+              <span style="font-family:'JetBrains Mono',monospace;text-align:right;color:var(--dim);">{{ l.trades }}</span>
+            </div>
+          </sc-for>
+        </section>
+      </div>
+      </sc-if>
+
+      <!-- TRADING RANKING -->
+      <sc-if value="{{ isRanking }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><h1 style="font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;">⚡ {{ t.rankingTitle }}</h1><span style="font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:7px;background:var(--accent2);color:#04130d;">NEW</span></div>
+        <p style="color:var(--dim);font-size:15px;margin-top:-12px;">{{ t.rankingSub }}</p>
+        <section style="border-radius:22px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px;">
+          <sc-for list="{{ leaders }}" as="l" hint-placeholder-count="10">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span style="font-family:'JetBrains Mono',monospace;font-weight:700;width:34px;color:{{ l.rankCol }};">{{ l.badge }}</span>
+              <span style="width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent3));color:#fff;font-weight:700;font-size:12px;flex:0 0 auto;">{{ l.initials }}</span>
+              <div style="flex:1;min-width:0;"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;"><span style="font-weight:600;">{{ l.name }}</span><span style="font-family:'JetBrains Mono',monospace;color:var(--dim);">{{ t.winRate }} {{ l.win }}</span></div><div style="height:8px;border-radius:5px;background:var(--surface2);overflow:hidden;"><div style="height:100%;width:{{ l.win }};background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:5px;"></div></div></div>
+              <span style="font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--up);min-width:78px;text-align:right;">{{ l.roi }}</span>
+            </div>
+          </sc-for>
+        </section>
+      </div>
+      </sc-if>
+
+      <!-- EXCHANGE PAYBACK -->
+      <sc-if value="{{ isPayback }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div><h1 style="font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;">💸 {{ t.paybackTitle }}</h1><p style="color:var(--dim);margin-top:6px;font-size:15px;max-width:60ch;">{{ t.paybackSub }}</p></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
+          <sc-for list="{{ payback }}" as="p" hint-placeholder-count="4">
+            <div style="position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;"><span style="display:flex;align-items:center;gap:9px;font-size:18px;font-weight:800;"><span style="width:28px;height:28px;border-radius:8px;background:{{ p.lb }};color:{{ p.lf }};font-size:15px;font-weight:800;display:grid;place-items:center;flex:0 0 auto;">{{ p.ll }}</span>{{ p.exch }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">{{ p.rate }}</span></div>
+              <p style="font-size:13.5px;color:var(--dim);line-height:1.55;flex:1;">{{ p.desc }}</p>
+              <button style="padding:12px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent3));color:#fff;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 10px 24px -8px var(--glow);">{{ t.apply }} →</button>
+            </div>
+          </sc-for>
+        </div>
+        <div style="font-size:12px;color:var(--faint);line-height:1.6;border-top:1px solid var(--border);padding-top:16px;">{{ t.disclaimer }}</div>
+      </div>
+      </sc-if>
+
+      <!-- ABOUT -->
+      <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:20px;max-width:820px;">
+        <div><h1 style="font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;">ℹ️ {{ t.aboutTitle }}</h1><p style="color:var(--dim);margin-top:6px;font-size:16px;line-height:1.6;">{{ t.aboutSub }}</p></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+          <sc-for list="{{ faq }}" as="q" hint-placeholder-count="4">
+            <div style="border-radius:18px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:22px;box-shadow:var(--shadow);">
+              <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;"><span style="font-size:20px;">{{ q.icon }}</span><h3 style="font-size:15px;font-weight:700;">{{ q.q }}</h3></div>
+              <p style="font-size:13.5px;color:var(--dim);line-height:1.6;">{{ q.a }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- INSERT_PAGES -->
+
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:820}}">
+class Component extends DCLogic {
+  state = {
+    page:'dashboard', lang:'en', theme:'dark',
+    price:63200, dom:{btc:58.2,eth:17.3,others:24.5},
+    ls:[], funding:[], liq:[], whales:[], heatmap:[], tick:0,
+    paperBal:100000, paperLev:20, paperSide:'long', paperMargin:1000, paperPos:null, priceHist:[],
+    wfeed:[], whaleMin:50000, calc:{entry:63200, lev:20, margin:1000, side:'long', target:68000},
+    marginMode:'Isolated', orderTab:'Open', orderType:'Limit', paperQty:0.20, paperPct:0, limitPrice:60000,
+    candles:[], candleCtr:0, tickers:[], orderbook:{asks:[],bids:[]}, liveOn:false, liveBook:null, liveStats:null, bookGroup:0.1,
+    whaleTab:'transfers', whaleCoin:'all', whaleType:'all', transfers:[], taker:[], limitO:[], holdings:[], klines:[],
+  };
+
+  T = {
+    en:{ live:'Live', discover:'Discover', realtime:'Real-time', disclaimer:'Educational demo — no real funds.',
+      dashboard:'Dashboard', news:'News', whales:'Whale Alert', analysis:'Market Analysis', paper:'Paper Trading',
+      volume:'Volume Analysis', spreads:'Global Spreads', leaderboard:'Leaderboard', ranking:'Trading Ranking',
+      calculator:'Calculator', payback:'Exchange Payback', about:'About Us',
+      heroTitle:'Real-time crypto market intelligence', heroSub:'Live whale alerts, liquidation heatmaps and futures indicators — practice strategies and stay ahead of the market, risk-free.',
+      tryPaper:'Try paper trading', dominance:'Bitcoin Market Dominance', mcShare:'Market Cap Share',
+      heatmap:'Liquidation Heatmap', longLiq:'Long', shortLiq:'Short', lsRatio:'Long / Short Ratio (24h)',
+      fundingT:'Funding Rates (8h)', symbol:'Symbol', rate:'Rate', next:'Next', liqFeed:'Real-time Liquidation Feed',
+      whaleAlert:'Whale Alert Feed', exchange:'Exchange', side:'Side', priceL:'Price', usd:'Value', amount:'Amount',
+      faqTitle:'Educational Guide & FAQ', faqSub:'How Signal 24 delivers free real-time market intelligence.',
+      whalesTitle:'Whale Alert', whalesSub:'Large transactions across top exchanges, streamed in real time.',
+      time:'Time', value:'Value', minSize:'Min size', allSides:'All',
+      wTransfers:'Live Transfers', wTaker:'Large Taker Trades', wLimit:'Large Limit Orders', wHoldings:'Exchange Asset Holdings', allCoins:'All Coins', allTypes:'All Types', deposit:'Deposit', withdraw:'Withdraw', transfer:'Transfer', buy:'Buy', sell:'Sell', bid:'Bid', ask:'Ask', from:'From', to:'To', distance:'Distance', holdingsVal:'Est. Value', chg24:'24h',
+      paperTitle:'Paper Trading', paperSub:'Practice perpetual futures with $100,000 simulated USDT — no signup, no risk.',
+      balance:'Balance', leverage:'Leverage', marginUSD:'Margin (USDT)', openLong:'Open Long', openShort:'Open Short',
+      openPosition:'Open Position', closePosition:'Close Position', noPosition:'No open position', noPositionSub:'Pick a side and open a trade to start.',
+      entry:'Entry', liqPrice:'Liq. Price', posValue:'Position Value', pnl:'Unrealized PnL', roe:'ROE', reset:'Reset account', livePrice:'Live Price',
+      markPrice:'Mark Price', h24change:'24h Change', h24high:'24h High', h24low:'24h Low', h24vol:'24h Volume', fundingCd:'Funding / Countdown', perp:'Perpetual', orderBook:'Order Book', openTab:'Open', closeTab:'Close', limit:'Limit', market:'Market', priceLbl:'Price', qtyLbl:'Qty', available:'Available Balance', longDetails:'Long Details', shortDetails:'Short Details', cost:'Cost', maxLbl:'Max', estLiq:'Est. Liq', buyLong:'Buy / Long', sellShort:'Sell / Short', openPositions:'Open Positions', openOrders:'Open Orders', mktClose:'Market Close', sizeLbl:'Size', marginLbl:'Margin', reduceOnly:'Reduce-Only', noPos2:'No open positions', action:'Action',
+      calcTitle:'Position Calculator', calcSub:'Estimate liquidation price, position value and PnL before you trade.',
+      entryPrice:'Entry Price', targetPrice:'Target Price', result:'Result', estPnl:'Estimated PnL',
+      newsTitle:'Market News', newsSub:'Latest headlines moving the crypto market.',
+      analysisTitle:'Market Analysis', analysisSub:'Futures-based Bitcoin trend and indicator overview.',
+      volumeTitle:'Volume Analysis', volumeSub:'24h trading volume across exchanges and pairs.',
+      spreadsTitle:'Global Price Spreads', spreadsSub:'Live price differences across major exchanges.',
+      leaderboardTitle:'Leaderboard', leaderboardSub:'Top performing paper traders this week.',
+      rankingTitle:'Trading Ranking', rankingSub:'Realtime ranking by ROI and win rate.',
+      paybackTitle:'Exchange Payback', paybackSub:'Apply for official partner fee payback and get lifetime benefits.',
+      aboutTitle:'About Sonar', aboutSub:'Sonar pings the market in real time — whale flows, liquidation maps and futures signals, all in one free dashboard.',
+      trader:'Trader', roi:'ROI', winRate:'Win rate', trades:'Trades', rank:'Rank', volume24:'24h Volume', change:'Change', pair:'Pair', exchangeL:'Exchange', apply:'Apply now', readMore:'Read more' },
+    vi:{ live:'Trực tiếp', discover:'Khám phá', realtime:'Thời gian thực', disclaimer:'Bản demo giáo dục — không dùng tiền thật.',
+      dashboard:'Tổng quan', news:'Tin tức', whales:'Cảnh báo cá voi', analysis:'Phân tích thị trường', paper:'Giao dịch thử',
+      volume:'Phân tích KL', spreads:'Chênh lệch toàn cầu', leaderboard:'Bảng xếp hạng', ranking:'Xếp hạng GD',
+      calculator:'Máy tính', payback:'Hoàn phí sàn', about:'Giới thiệu',
+      heroTitle:'Phân tích thị trường crypto thời gian thực', heroSub:'Cảnh báo cá voi, bản đồ thanh lý và chỉ báo phái sinh trực tiếp — luyện chiến lược và đón đầu thị trường, không rủi ro.',
+      tryPaper:'Giao dịch thử', dominance:'Thống trị thị trường Bitcoin', mcShare:'Tỷ trọng vốn hóa',
+      heatmap:'Bản đồ nhiệt thanh lý', longLiq:'Long', shortLiq:'Short', lsRatio:'Tỷ lệ Long / Short (24h)',
+      fundingT:'Phí Funding (8h)', symbol:'Cặp', rate:'Tỷ lệ', next:'Kế tiếp', liqFeed:'Dòng thanh lý trực tiếp',
+      whaleAlert:'Dòng cảnh báo cá voi', exchange:'Sàn', side:'Phía', priceL:'Giá', usd:'Giá trị', amount:'Số lượng',
+      faqTitle:'Hướng dẫn & Câu hỏi thường gặp', faqSub:'Signal 24 cung cấp dữ liệu thị trường thời gian thực miễn phí như thế nào.',
+      whalesTitle:'Cảnh báo cá voi', whalesSub:'Giao dịch lớn trên các sàn hàng đầu, cập nhật theo thời gian thực.',
+      time:'Thời gian', value:'Giá trị', minSize:'Tối thiểu', allSides:'Tất cả',
+      wTransfers:'Chuyển tiền trực tiếp', wTaker:'Lệnh Taker lớn', wLimit:'Lệnh Limit lớn', wHoldings:'Dự trữ sàn', allCoins:'Tất cả coin', allTypes:'Tất cả loại', deposit:'Nạp', withdraw:'Rút', transfer:'Chuyển', buy:'Mua', sell:'Bán', bid:'Mua', ask:'Bán', from:'Từ', to:'Đến', distance:'Khoảng cách', holdingsVal:'Giá trị ước tính', chg24:'24h',
+      paperTitle:'Giao dịch thử', paperSub:'Luyện hợp đồng vĩnh cửu với 100.000 USDT mô phỏng — không đăng ký, không rủi ro.',
+      balance:'Số dư', leverage:'Đòn bẩy', marginUSD:'Ký quỹ (USDT)', openLong:'Mở Long', openShort:'Mở Short',
+      openPosition:'Mở vị thế', closePosition:'Đóng vị thế', noPosition:'Chưa có vị thế', noPositionSub:'Chọn phía và mở lệnh để bắt đầu.',
+      entry:'Giá vào', liqPrice:'Giá thanh lý', posValue:'Giá trị vị thế', pnl:'PnL chưa chốt', roe:'ROE', reset:'Đặt lại tài khoản', livePrice:'Giá trực tiếp',
+      markPrice:'Giá đánh dấu', h24change:'Đổi 24h', h24high:'Cao 24h', h24low:'Thấp 24h', h24vol:'KL 24h', fundingCd:'Funding / Đếm ngược', perp:'Vĩnh cửu', orderBook:'Sổ lệnh', openTab:'Mở', closeTab:'Đóng', limit:'Giới hạn', market:'Thị trường', priceLbl:'Giá', qtyLbl:'Khối lượng', available:'Số dư khả dụng', longDetails:'Chi tiết Long', shortDetails:'Chi tiết Short', cost:'Chi phí', maxLbl:'Tối đa', estLiq:'TL ước tính', buyLong:'Mua / Long', sellShort:'Bán / Short', openPositions:'Vị thế mở', openOrders:'Lệnh chờ', mktClose:'Đóng lệnh', sizeLbl:'Khối lượng', marginLbl:'Ký quỹ', reduceOnly:'Chỉ giảm', noPos2:'Chưa có vị thế mở', action:'Hành động',
+      calcTitle:'Máy tính vị thế', calcSub:'Ước tính giá thanh lý, giá trị vị thế và PnL trước khi vào lệnh.',
+      entryPrice:'Giá vào', targetPrice:'Giá mục tiêu', result:'Kết quả', estPnl:'PnL ước tính',
+      newsTitle:'Tin tức thị trường', newsSub:'Những tiêu đề mới nhất tác động đến thị trường crypto.',
+      analysisTitle:'Phân tích thị trường', analysisSub:'Tổng quan xu hướng và chỉ báo Bitcoin theo phái sinh.',
+      volumeTitle:'Phân tích khối lượng', volumeSub:'Khối lượng giao dịch 24h theo sàn và cặp.',
+      spreadsTitle:'Chênh lệch giá toàn cầu', spreadsSub:'Khác biệt giá trực tiếp giữa các sàn lớn.',
+      leaderboardTitle:'Bảng xếp hạng', leaderboardSub:'Trader giao dịch thử xuất sắc nhất tuần này.',
+      rankingTitle:'Xếp hạng giao dịch', rankingSub:'Xếp hạng thời gian thực theo ROI và tỷ lệ thắng.',
+      paybackTitle:'Hoàn phí sàn', paybackSub:'Đăng ký hoàn phí đối tác chính thức và nhận lợi ích trọn đời.',
+      aboutTitle:'Về Sonar', aboutSub:'Sonar quét thị trường theo thời gian thực — dòng cá voi, bản đồ thanh lý và tín hiệu phái sinh, tất cả trong một dashboard miễn phí.',
+      trader:'Trader', roi:'ROI', winRate:'Tỷ lệ thắng', trades:'Lệnh', rank:'Hạng', volume24:'KL 24h', change:'Thay đổi', pair:'Cặp', exchangeL:'Sàn', apply:'Đăng ký ngay', readMore:'Xem thêm' },
+  };
+
+  MENU = [
+    {key:'dashboard', icon:'◈'}, {key:'news', icon:'📰'}, {key:'whales', icon:'🐳'},
+    {key:'analysis', icon:'📊'}, {key:'paper', icon:'🎯'}, {key:'volume', icon:'📈'},
+    {key:'spreads', icon:'🌐'}, {key:'leaderboard', icon:'🏆'}, {key:'ranking', icon:'⚡', isNew:true},
+    {key:'calculator', icon:'🧮'}, {key:'payback', icon:'💸'}, {key:'about', icon:'ℹ️'},
+  ];
+  SYMS = ['BTC','ETH','SOL','BNB','XRP','DOGE'];
+  EXCH = ['Binance','Bybit','OKX','Bitget'];
+
+  NEWS = [
+    {tag:'bull', src:'CoinDesk', time:'12m', en:'Bitcoin ETFs see record $1.2B daily inflow as institutions pile in', vi:'ETF Bitcoin hút kỷ lục 1,2 tỷ USD/ngày khi tổ chức đổ vào'},
+    {tag:'neutral', src:'Reuters', time:'34m', en:'Fed holds rates steady, signals two cuts later this year', vi:'Fed giữ nguyên lãi suất, phát tín hiệu hai lần cắt giảm cuối năm'},
+    {tag:'bear', src:'The Block', time:'1h', en:'Large whale moves 4,200 BTC to exchange, sparking sell-off fears', vi:'Cá voi chuyển 4.200 BTC lên sàn, dấy lên lo ngại bán tháo'},
+    {tag:'bull', src:'Cointelegraph', time:'2h', en:'Ethereum staking ratio hits all-time high above 28%', vi:'Tỷ lệ stake Ethereum lập đỉnh trên 28%'},
+    {tag:'neutral', src:'Bloomberg', time:'3h', en:'Stablecoin supply expands to $168B, signaling fresh liquidity', vi:'Cung stablecoin tăng lên 168 tỷ USD, báo hiệu thanh khoản mới'},
+    {tag:'bull', src:'Decrypt', time:'4h', en:'Solana network fees surge as memecoin activity rebounds', vi:'Phí mạng Solana tăng vọt khi hoạt động memecoin hồi phục'},
+    {tag:'bear', src:'CryptoSlate', time:'6h', en:'$240M in longs liquidated as BTC rejects key resistance', vi:'240 triệu USD lệnh long bị thanh lý khi BTC từ chối kháng cự'},
+    {tag:'neutral', src:'CoinGape', time:'8h', en:'Open interest on perps climbs to 6-month high', vi:'Open interest hợp đồng vĩnh cửu lên đỉnh 6 tháng'},
+  ];
+  LEADERS = [
+    {name:'CryptoNinja',roi:284.5,win:78,trades:412,pnl:284500},{name:'WhaleHunter',roi:241.2,win:71,trades:356,pnl:241200},
+    {name:'MoonScalper',roi:198.7,win:69,trades:520,pnl:198700},{name:'DeltaOne',roi:176.3,win:74,trades:289,pnl:176300},
+    {name:'LiquidLion',roi:152.8,win:66,trades:611,pnl:152800},{name:'ApexTrader',roi:138.4,win:70,trades:198,pnl:138400},
+    {name:'NightOwl',roi:121.9,win:63,trades:445,pnl:121900},{name:'GammaGod',roi:109.5,win:68,trades:267,pnl:109500},
+    {name:'SatoshiJr',roi:97.2,win:61,trades:333,pnl:97200},{name:'FibonacciFox',roi:88.6,win:64,trades:412,pnl:88600},
+  ];
+  VOL = [
+    {name:'Binance',vol:28.4e9,share:38,change:6.2},{name:'OKX',vol:14.1e9,share:19,change:-2.1},
+    {name:'Bybit',vol:11.8e9,share:16,change:4.8},{name:'Bitget',vol:8.6e9,share:11,change:9.3},
+    {name:'Coinbase',vol:6.2e9,share:8,change:-1.4},{name:'Kraken',vol:3.9e9,share:5,change:2.0},
+  ];
+  PAYBACK = [
+    {exch:'Binance',rate:'30%',en:'Lifetime futures fee rebate via official partner link.',vi:'Hoàn phí futures trọn đời qua link đối tác chính thức.'},
+    {exch:'Bybit',rate:'40%',en:'Highest rebate tier + bonus on first deposit.',vi:'Bậc hoàn phí cao nhất + thưởng nạp lần đầu.'},
+    {exch:'OKX',rate:'35%',en:'Spot & perp fee payback, paid weekly in USDT.',vi:'Hoàn phí spot & perp, trả hàng tuần bằng USDT.'},
+    {exch:'Bitget',rate:'50%',en:'Top rebate for copy-trading and futures.',vi:'Hoàn phí cao nhất cho copy-trading và futures.'},
+  ];
+
+  exBrand(n){ const m={ Binance:['#F0B90B','#181A20'], Coinbase:['#1652F0','#ffffff'], OKX:['#111318','#ffffff'], Bybit:['#F7A600','#17181e'], Bitget:['#00E5C0','#03251f'], Kraken:['#7132F5','#ffffff'] }; const c=m[n]||['#2ee6a6','#04140f']; return {bg:c[0], fg:c[1], letter:(n||'?')[0]}; }
+  chartRef = { current: null };
+  areaRef = { current: null };
+  volRef = { current: null };
+  rsiRef = { current: null };
+  componentDidMount(){
+    this.seed();
+    this.timer = setInterval(()=>this.tickUpdate(), 1400);
+    requestAnimationFrame(()=>this.ensureChart());
+    this._live = { connected:false, price:0, high:0, low:0, vol:0, chg:0, bids:[], asks:[] };
+    this._bids=new Map(); this._asks=new Map(); this._buf=[]; this._synced=false; this._lastId=0;
+    this.connectTicker(); this.connectDepth();
+    this.fetchKlines(); this.klTimer=setInterval(()=>this.fetchKlines(),30000);
+    this.flushTimer = setInterval(()=>{
+      if(!(this._live && this._live.connected && this._live.price)) return;
+      let asks=[], bids=[];
+      if(this._asks && this._asks.size){ asks=[...this._asks.entries()].filter(e=>e[1]>0).sort((a,b)=>+a[0]-+b[0]).slice(0,800); }
+      if(this._bids && this._bids.size){ bids=[...this._bids.entries()].filter(e=>e[1]>0).sort((a,b)=>+b[0]-+a[0]).slice(0,800); }
+      this.setState({ price: Math.round(this._live.price), liveBook:{bids, asks}, liveStats:{high:this._live.high, low:this._live.low, vol:this._live.vol, chg:this._live.chg}, liveOn:true });
+    }, 600);
+  }
+  componentDidUpdate(){ this.ensureChart(); this.drawAnalysis(); }
+  componentWillUnmount(){ clearInterval(this.timer); clearInterval(this.flushTimer); clearInterval(this.klTimer); clearTimeout(this._tRetry); clearTimeout(this._dRetry); [this._wsT,this._wsD].forEach(ws=>{ if(ws){ try{ ws.onclose=null; ws.close(); }catch(e){} } }); }
+
+  connectTicker(){
+    try{ const ws=new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@ticker'); this._wsT=ws;
+      ws.onmessage=(ev)=>{ try{ const d=JSON.parse(ev.data); this._live.price=+d.c; this._live.high=+d.h; this._live.low=+d.l; this._live.vol=+d.v; this._live.chg=+d.P; this._live.connected=true; }catch(e){} };
+      ws.onclose=()=>{ this._tRetry=setTimeout(()=>this.connectTicker(),3000); };
+      ws.onerror=()=>{ try{ ws.close(); }catch(e){} };
+    }catch(e){}
+  }
+  connectDepth(){
+    try{ this._buf=[]; this._synced=false;
+      const ws=new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@depth@100ms'); this._wsD=ws;
+      ws.onmessage=(ev)=>{ try{ const d=JSON.parse(ev.data); if(!this._synced){ this._buf.push(d); } else { this.applyDiff(d); } }catch(e){} };
+      ws.onopen=()=>{ this.snapshotBook(); };
+      ws.onclose=()=>{ this._dRetry=setTimeout(()=>this.connectDepth(),3000); };
+      ws.onerror=()=>{ try{ ws.close(); }catch(e){} };
+    }catch(e){}
+  }
+  snapshotBook(){
+    fetch('https://api.binance.com/api/v3/depth?symbol=BTCUSDT&limit=1000').then(r=>r.json()).then(d=>{
+      if(!d||!d.bids){ this._dRetry=setTimeout(()=>this.snapshotBook(),2000); return; }
+      this._bids=new Map(); this._asks=new Map();
+      d.bids.forEach(l=>this._bids.set(l[0], +l[1]));
+      d.asks.forEach(l=>this._asks.set(l[0], +l[1]));
+      this._lastId=d.lastUpdateId;
+      this._buf.forEach(diff=>{ if(diff.u > this._lastId) this.applyDiff(diff); });
+      this._buf=[]; this._synced=true;
+    }).catch(()=>{ this._dRetry=setTimeout(()=>this.snapshotBook(),2000); });
+  }
+  applyDiff(d){
+    (d.b||[]).forEach(l=>{ const q=+l[1]; if(q===0) this._bids.delete(l[0]); else this._bids.set(l[0], q); });
+    (d.a||[]).forEach(l=>{ const q=+l[1]; if(q===0) this._asks.delete(l[0]); else this._asks.set(l[0], q); });
+    this._lastId=d.u;
+  }
+  fetchKlines(){ fetch('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=120').then(r=>r.json()).then(d=>{ if(Array.isArray(d)) this.setState({klines:d.map(k=>({t:k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4],v:+k[5]}))}); }).catch(()=>{}); }
+  rsiOf(cl){ if(cl.length<15) return 50; let g=0,ls=0; for(let i=cl.length-14;i<cl.length;i++){ const ch=cl[i]-cl[i-1]; if(ch>=0) g+=ch; else ls-=ch; } const rs=ls===0?100:g/ls; return ls===0?100:100-100/(1+rs); }
+  drawAnalysis(){
+    const kl=this.state.klines||[]; if(kl.length<3) return;
+    const closes=kl.map(k=>k.c); if(this._live&&this._live.price) closes[closes.length-1]=this._live.price;
+    const vols=kl.map(k=>k.v);
+    const cv=(el,n,f)=>{ const v=getComputedStyle(el).getPropertyValue(n).trim(); return v||f; };
+    const a=this.areaRef&&this.areaRef.current;
+    if(a){ const r=a.getBoundingClientRect(); if(r.width>10){ const dpr=window.devicePixelRatio||1; a.width=r.width*dpr; a.height=r.height*dpr; const x=a.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); const W=r.width,H=r.height; const acc=cv(a,'--accent','#2ee6a6'); x.clearRect(0,0,W,H); const mn=Math.min(...closes),mx=Math.max(...closes),rg=(mx-mn)||1,pad=8; const yy=v=>pad+(mx-v)/rg*(H-2*pad),xx=i=>i/(closes.length-1)*W; x.strokeStyle='rgba(130,175,165,0.10)'; x.lineWidth=1; for(let i=0;i<=3;i++){ const y=pad+(H-2*pad)*i/3; x.beginPath(); x.moveTo(0,y); x.lineTo(W,y); x.stroke(); } const grd=x.createLinearGradient(0,0,0,H); grd.addColorStop(0,'rgba(46,230,166,0.28)'); grd.addColorStop(1,'rgba(46,230,166,0)'); x.beginPath(); x.moveTo(0,H); closes.forEach((c,i)=>x.lineTo(xx(i),yy(c))); x.lineTo(W,H); x.closePath(); x.fillStyle=grd; x.fill(); x.beginPath(); closes.forEach((c,i)=>{ const X=xx(i),Y=yy(c); i?x.lineTo(X,Y):x.moveTo(X,Y); }); x.strokeStyle=acc; x.lineWidth=1.6; x.stroke(); const ma=closes.map((_,i)=>{ if(i<19) return null; let s=0; for(let j=i-19;j<=i;j++)s+=closes[j]; return s/20; }); x.beginPath(); let st=false; ma.forEach((m,i)=>{ if(m==null)return; const X=xx(i),Y=yy(m); st?x.lineTo(X,Y):(x.moveTo(X,Y),st=true); }); x.strokeStyle=cv(a,'--accent3','#ffc24a'); x.lineWidth=1.2; x.setLineDash([4,3]); x.stroke(); x.setLineDash([]); } }
+    const vc=this.volRef&&this.volRef.current;
+    if(vc){ const r=vc.getBoundingClientRect(); if(r.width>10){ const dpr=window.devicePixelRatio||1; vc.width=r.width*dpr; vc.height=r.height*dpr; const x=vc.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); const W=r.width,H=r.height; x.clearRect(0,0,W,H); const mx=Math.max(...vols)||1,n=vols.length,bw=W/n; kl.forEach((k,i)=>{ const up=k.c>=k.o,h=(k.v/mx)*(H-6); x.fillStyle=up?'rgba(46,230,166,0.55)':'rgba(255,107,138,0.55)'; x.fillRect(i*bw, H-h, Math.max(1,bw*0.72), h); }); } }
+    const rc=this.rsiRef&&this.rsiRef.current;
+    if(rc){ const r=rc.getBoundingClientRect(); if(r.width>10){ const dpr=window.devicePixelRatio||1; rc.width=r.width*dpr; rc.height=r.height*dpr; const x=rc.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); const W=r.width,H=r.height; x.clearRect(0,0,W,H); const acc=cv(rc,'--accent2','#2dd4ff'); const series=[]; for(let i=0;i<closes.length;i++){ if(i<14){series.push(null);continue;} let g=0,ls=0; for(let j=i-13;j<=i;j++){ const ch=closes[j]-closes[j-1]; if(ch>=0)g+=ch; else ls-=ch; } const rs=ls===0?100:g/ls; series.push(ls===0?100:100-100/(1+rs)); } const yy=v=>4+(100-v)/100*(H-8),xx=i=>i/(closes.length-1)*W; x.strokeStyle='rgba(130,175,165,0.18)'; x.setLineDash([4,3]); [30,50,70].forEach(l=>{ x.beginPath(); x.moveTo(0,yy(l)); x.lineTo(W,yy(l)); x.stroke(); }); x.setLineDash([]); x.beginPath(); let st=false; series.forEach((v,i)=>{ if(v==null)return; const X=xx(i),Y=yy(v); st?x.lineTo(X,Y):(x.moveTo(X,Y),st=true); }); x.strokeStyle=acc; x.lineWidth=1.6; x.stroke(); } }
+  }
+
+  ensureChart(){
+    const el = this.chartRef && this.chartRef.current; if(!el) return;
+    const theme = this.state.theme==='light' ? 'light' : 'dark';
+    if(this._tvTheme===theme && el.firstChild) return;
+    this._tvTheme = theme; el.innerHTML='';
+    const wrap = document.createElement('div'); wrap.className='tradingview-widget-container'; wrap.style.cssText='height:100%;width:100%;';
+    const inner = document.createElement('div'); inner.className='tradingview-widget-container__widget'; inner.style.cssText='height:100%;width:100%;';
+    wrap.appendChild(inner);
+    const sc = document.createElement('script'); sc.type='text/javascript'; sc.async=true;
+    sc.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+    sc.innerHTML = JSON.stringify({ autosize:true, symbol:'BINANCE:BTCUSDT', interval:'60', timezone:'Etc/UTC', theme:theme, style:'1', locale:'en', allow_symbol_change:false, hide_side_toolbar:true, save_image:false, backgroundColor: theme==='light'?'rgba(255,255,255,0)':'rgba(7,20,16,0)', gridColor:'rgba(130,175,165,0.08)', support_host:'https://www.tradingview.com' });
+    wrap.appendChild(sc); el.appendChild(wrap);
+  }
+
+  drawChart(){
+    const cv = this.chartRef && this.chartRef.current; if(!cv) return;
+    const rect = cv.getBoundingClientRect(); if(rect.width<10 || rect.height<10) return;
+    const dpr = window.devicePixelRatio||1;
+    cv.width = Math.round(rect.width*dpr); cv.height = Math.round(rect.height*dpr);
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+    const W=rect.width, H=rect.height;
+    const cs=getComputedStyle(cv); const gv=(n,f)=>{ const v=cs.getPropertyValue(n).trim(); return v||f; };
+    const cUp=gv('--up','#2ee6a6'), cDown=gv('--down','#ff6b8a'), cAcc=gv('--accent','#2ee6a6'), cDim=gv('--dim','#86a8a3');
+    const data=this.state.candles||[]; if(!data.length) return;
+    const padR=58, padT=10, padB=14;
+    const plotW=W-padR, plotH=H-padT-padB, volH=plotH*0.18, priceH=plotH-volH-6;
+    let hi=-Infinity, lo=Infinity, maxV=0;
+    data.forEach(c=>{ hi=Math.max(hi,c.h); lo=Math.min(lo,c.l); maxV=Math.max(maxV,c.v); });
+    const pd=(hi-lo)*0.08||1; hi+=pd; lo-=pd;
+    const y=p=>padT+(hi-p)/(hi-lo)*priceH;
+    const n=data.length, step=plotW/n, bw=Math.max(2,step*0.58);
+    ctx.clearRect(0,0,W,H);
+    ctx.font='10px "JetBrains Mono", monospace'; ctx.textBaseline='middle';
+    ctx.strokeStyle='rgba(130,175,165,0.10)'; ctx.fillStyle=cDim; ctx.lineWidth=1;
+    for(let i=0;i<=4;i++){ const p=lo+(hi-lo)*i/4, yy=y(p); ctx.beginPath(); ctx.moveTo(0,yy); ctx.lineTo(plotW,yy); ctx.stroke(); ctx.fillText(Math.round(p).toLocaleString(), plotW+6, yy); }
+    data.forEach((c,i)=>{ const x=i*step+step/2, up=c.c>=c.o, vh=(c.v/maxV)*volH; ctx.fillStyle=up?'rgba(46,230,166,0.20)':'rgba(255,107,138,0.20)'; ctx.fillRect(x-bw/2, H-padB-vh, bw, vh); });
+    data.forEach((c,i)=>{ const x=i*step+step/2, up=c.c>=c.o, col=up?cUp:cDown; ctx.strokeStyle=col; ctx.fillStyle=col; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x,y(c.h)); ctx.lineTo(x,y(c.l)); ctx.stroke(); const yo=y(c.o),yc=y(c.c),top=Math.min(yo,yc),hgt=Math.max(1,Math.abs(yc-yo)); ctx.fillRect(x-bw/2, top, bw, hgt); });
+    const price=this.state.price, yp=y(price);
+    ctx.setLineDash([4,4]); ctx.strokeStyle=cAcc; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(0,yp); ctx.lineTo(plotW,yp); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle=cAcc; ctx.fillRect(plotW, yp-8, padR, 16); ctx.fillStyle='#04140f'; ctx.fillText(Math.round(price).toLocaleString(), plotW+6, yp);
+    const pos=this.state.paperPos;
+    if(pos){ const ye=y(pos.entry); ctx.setLineDash([2,3]); ctx.strokeStyle=cDim; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(0,ye); ctx.lineTo(plotW,ye); ctx.stroke(); const lq=pos.side==='long'?pos.entry*(1-1/pos.lev):pos.entry*(1+1/pos.lev), yl=y(lq); if(yl>padT&&yl<H-padB){ ctx.strokeStyle=cDown; ctx.beginPath(); ctx.moveTo(0,yl); ctx.lineTo(plotW,yl); ctx.stroke(); } ctx.setLineDash([]); }
+  }
+
+  rnd(a,b){ return a + Math.random()*(b-a); }
+  pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+
+  seed(){
+    const ls = this.SYMS.map(s=>{ const lo=Math.round(this.rnd(42,64)); return {sym:s+'USDT', long:lo, short:100-lo}; });
+    const funding = this.SYMS.map(s=>({sym:s+'USDT', rate:this.rnd(-0.012,0.045), next:Math.floor(this.rnd(800,7*3600))}));
+    const heatmap = Array.from({length:42},(_,i)=>{
+      const d = Math.abs(i-21)/21; const intensity = Math.max(0, 1-d) * this.rnd(.5,1) + this.rnd(0,.25);
+      return { longH:(this.rnd(15,90)*(i>21?1:.6))+'%', shortH:(this.rnd(15,90)*(i<21?1:.6))+'%', longO:(.35+intensity*.6).toFixed(2), shortO:(.35+intensity*.6).toFixed(2) };
+    });
+    const liq = Array.from({length:7},()=>this.mkLiq());
+    const whales = Array.from({length:7},()=>this.mkWhale());
+    const wfeed = Array.from({length:18},(_,i)=>this.mkWhale(Date.now()-i*this.rnd(4000,30000)));
+    const priceHist = Array.from({length:60},(_,i)=>63200*this.rnd(.985,1.015));
+    const statSeed = { liq:this.rnd(180e6,420e6), oi:this.rnd(18e9,24e9), fg:Math.round(this.rnd(58,76)), btcChg:this.rnd(.4,2.4), liqChg:this.rnd(2,9), oiChg:this.rnd(.5,3) };
+    const spreadOff = this.EXCH.concat(['Coinbase']).map(()=>this.rnd(.9985,1.0015));
+    const rsi = Math.round(this.rnd(52,68)), vol = this.rnd(2.1,3.8);
+    const candles = this.mkCandles();
+    const price = Math.round(candles[candles.length-1].c);
+    const tickers = [
+      {s:'BTC',p:price,ch:2.33},{s:'ETH',p:3080,ch:1.12},{s:'SOL',p:148,ch:3.41},{s:'BNB',p:551.41,ch:0.49},
+      {s:'TRX',p:0.32,ch:0.51},{s:'LINK',p:7.43,ch:2.90},{s:'DOT',p:0.84,ch:1.94},{s:'XRP',p:0.612,ch:-0.83},
+    ];
+    const orderbook = this.mkBook(price);
+    const transfers=Array.from({length:14},()=>this.mkTransfer());
+    const taker=Array.from({length:14},()=>this.mkTaker());
+    const limitO=Array.from({length:14},()=>this.mkLimitO());
+    const holdings=this.mkHoldings();
+    this.setState({ls,funding,heatmap,liq,whales,wfeed,priceHist,statSeed,spreadOff,rsi,vol,candles,price,tickers,orderbook,limitPrice:price,transfers,taker,limitO,holdings});
+  }
+  mkLiq(){ const s=this.pick(this.SYMS); const long=Math.random()>.5; const usd=Math.round(this.rnd(5,520))*1000;
+    return {id:Math.random(), exch:this.pick(this.EXCH), sym:s+'USDT', side:long?'long':'short', price:this.symPrice(s), usd}; }
+  mkWhale(ts){ const s=this.pick(this.SYMS); const buy=Math.random()>.5; const usd=Math.round(this.rnd(30,1400))*1000;
+    return {id:Math.random(), exch:this.pick(this.EXCH), sym:s+'USDT', side:buy?'buy':'sell', price:this.symPrice(s), usd, ts:ts||Date.now()}; }
+  symPrice(s){ const base={BTC:63200,ETH:3080,SOL:148,BNB:602,XRP:0.61,DOGE:0.16}[s]||1; return base*this.rnd(.998,1.002); }
+  mkCandles(){ let p=98000+Math.random()*10000, trend=this.rnd(-1,1); const a=[]; for(let i=0;i<60;i++){ trend=trend*0.88+this.rnd(-1,1)*0.5; const o=p; const c=o+trend*p*0.006+this.rnd(-1,1)*p*0.004; const h=Math.max(o,c)+Math.random()*p*0.004; const l=Math.min(o,c)-Math.random()*p*0.004; a.push({o,h,l,c,v:this.rnd(.3,1.6)}); p=c; } return a; }
+  mkBook(price){ const asks=[],bids=[]; let sa=0,sb=0; for(let i=0;i<9;i++){ const pr=price+(i+1)*this.rnd(.4,3); const sz=+this.rnd(.001,.95).toFixed(4); sa+=sz; asks.push({pr,sz,sum:sa}); } for(let i=0;i<9;i++){ const pr=price-(i+1)*this.rnd(.4,3); const sz=+this.rnd(.001,2.9).toFixed(4); sb+=sz; bids.push({pr,sz,sum:sb}); } const mx=Math.max(sa,sb)||1; asks.forEach(a=>a.w=(a.sum/mx*100)); bids.forEach(b=>b.w=(b.sum/mx*100)); asks.reverse(); return {asks,bids}; }
+  mkTransfer(){ const s=this.pick(this.SYMS); const kind=this.pick(['deposit','withdraw','transfer']); const usd=Math.round(this.rnd(1,260))*100000; const amt=usd/this.symPrice(s); const ex=this.pick(this.EXCH); const from = kind==='withdraw'? ex : kind==='deposit'? 'Unknown Wallet' : ('0x'+Math.floor(this.rnd(1000,9999))+'…c2a'); const to = kind==='withdraw'? 'Unknown Wallet' : kind==='deposit'? ex : 'Cold Storage'; return {id:Math.random(), coin:s, kind, amt, usd, from, to, ts:Date.now()}; }
+  mkTaker(){ const s=this.pick(this.SYMS); const side=Math.random()>.5?'buy':'sell'; const usd=Math.round(this.rnd(1,130))*100000; const price=this.symPrice(s); const size=usd/price; return {id:Math.random(), coin:s, side, price, size, usd, ex:this.pick(this.EXCH), ts:Date.now()}; }
+  mkLimitO(){ const s=this.pick(this.SYMS); const side=Math.random()>.5?'bid':'ask'; const usd=Math.round(this.rnd(5,420))*100000; const price=this.symPrice(s); const size=usd/price; const dist=(side==='bid'?-1:1)*this.rnd(.05,3.4); return {id:Math.random(), coin:s, side, price, size, usd, ex:this.pick(this.EXCH), dist, ts:Date.now()}; }
+  mkHoldings(){ const base=[['Binance',582000,4200000],['Coinbase',690000,2900000],['OKX',122000,1800000],['Bybit',61000,900000],['Bitget',38000,540000],['Kraken',158000,1300000]]; return base.map(x=>({exch:x[0], btc:x[1], eth:x[2], usd:x[1]*60000+x[2]*3000, change:this.rnd(-2.5,2.5)})); }
+
+  tickUpdate(){
+    this.setState(st=>{
+      const price = (st.liveOn && this._live && this._live.price) ? Math.round(this._live.price) : Math.round(st.price*this.rnd(.9985,1.0015));
+      const funding = st.funding.map(f=>({...f, next: f.next>10? f.next-1.6 : Math.floor(this.rnd(2,7)*3600)}));
+      let liq=st.liq, whales=st.whales, wfeed=st.wfeed;
+      if(Math.random()>.45){ liq=[this.mkLiq(),...st.liq].slice(0,8); }
+      if(Math.random()>.55){ whales=[this.mkWhale(),...st.whales].slice(0,8); }
+      if(Math.random()>.4){ wfeed=[this.mkWhale(),...st.wfeed].slice(0,18); }
+      let candles=(st.candles||[]).slice(); let candleCtr=st.candleCtr||0;
+      if(candles.length){ const last={...candles[candles.length-1]}; last.c=price; last.h=Math.max(last.h,price); last.l=Math.min(last.l,price); last.v=last.v+this.rnd(0,0.04); candles[candles.length-1]=last; candleCtr++; if(candleCtr>=4){ candleCtr=0; candles.push({o:price,h:price,l:price,c:price,v:this.rnd(.3,1.1)}); if(candles.length>60) candles.shift(); } }
+      const tickers=(st.tickers||[]).map(tk=>({...tk, p: tk.s==='BTC'? price : tk.p*this.rnd(.9994,1.0006)}));
+      const orderbook=this.mkBook(price);
+      let transfers=st.transfers, taker=st.taker, limitO=st.limitO;
+      if(Math.random()>.5) transfers=[this.mkTransfer(),...st.transfers].slice(0,18);
+      if(Math.random()>.5) taker=[this.mkTaker(),...st.taker].slice(0,18);
+      if(Math.random()>.5) limitO=[this.mkLimitO(),...st.limitO].slice(0,18);
+      return {price,funding,liq,whales,wfeed,tick:st.tick+1,candles,candleCtr,tickers,orderbook,transfers,taker,limitO};
+    });
+  }
+  ago(ts){ const s=Math.floor((Date.now()-ts)/1000); if(s<60) return s+'s'; if(s<3600) return Math.floor(s/60)+'m'; return Math.floor(s/3600)+'h'; }
+
+  fUSD(n){ if(n>=1e9) return '$'+(n/1e9).toFixed(2)+'B'; if(n>=1e6) return '$'+(n/1e6).toFixed(2)+'M'; if(n>=1e3) return '$'+(n/1e3).toFixed(1)+'K'; return '$'+Math.round(n); }
+  fPrice(n){ if(n>=100) return '$'+n.toLocaleString('en-US',{maximumFractionDigits:0}); if(n>=1) return '$'+n.toFixed(2); return '$'+n.toFixed(4); }
+  fCountdown(s){ s=Math.max(0,Math.floor(s)); const h=Math.floor(s/3600), m=Math.floor((s%3600)/60), ss=s%60; return (h?h+'h ':'')+String(m).padStart(2,'0')+'m '+String(ss).padStart(2,'0')+'s'; }
+
+  renderVals(){
+    const lang = this.state.lang, t = this.T[lang], theme=this.state.theme, page=this.state.page;
+    const dark = theme==='dark';
+    const darkVars = {'--bg':'#05131a','--bg2':'#08191c','--surface':'rgba(160,255,235,0.045)','--surface2':'rgba(160,255,235,0.075)','--border':'rgba(120,235,210,0.11)','--border2':'rgba(120,235,210,0.22)','--text':'#e8fff8','--dim':'#86a8a3','--faint':'#5d7f79','--accent':'#2ee6a6','--accent2':'#2dd4ff','--accent3':'#ffc24a','--up':'#2ee6a6','--down':'#ff6b8a','--glow':'rgba(46,230,166,0.42)','--shadow':'0 26px 64px -22px rgba(0,0,0,0.75), 0 2px 0 rgba(255,255,255,0.06) inset','--aur1':'rgba(46,230,166,0.32)','--aur2':'rgba(45,212,255,0.28)','--aur3':'rgba(255,194,74,0.16)'};
+    const lightVars = {'--bg':'#e9f5f0','--bg2':'#f4fbf8','--surface':'rgba(255,255,255,0.74)','--surface2':'rgba(255,255,255,0.93)','--border':'rgba(10,70,58,0.10)','--border2':'rgba(10,70,58,0.18)','--text':'#062019','--dim':'#4e6f68','--faint':'#7d9890','--accent':'#0fb886','--accent2':'#1098c4','--accent3':'#d99416','--up':'#0fb886','--down':'#e84d6f','--glow':'rgba(15,184,134,0.28)','--shadow':'0 24px 50px -22px rgba(20,80,65,0.28), 0 1px 0 rgba(255,255,255,0.85) inset','--aur1':'rgba(46,230,166,0.26)','--aur2':'rgba(45,212,255,0.20)','--aur3':'rgba(255,194,74,0.18)'};
+    const rootStyle = { ...(dark?darkVars:lightVars), position:'relative',minHeight:'100vh',background:'linear-gradient(180deg,var(--bg),var(--bg2))',color:'var(--text)',fontFamily:"'Sora',system-ui,sans-serif",overflowX:'hidden' };
+    const nav = {};
+    this.MENU.forEach(m=>{ const active = m.key===page;
+      nav[m.key] = { label:t[m.key], go:()=>this.setState({page:m.key}),
+        style:{ display:'flex',alignItems:'center',gap:'12px',padding:'11px 13px',borderRadius:'12px',
+          border:'1px solid '+(active?'var(--border2)':'transparent'), background:active?'var(--surface2)':'transparent',
+          color:active?'var(--accent)':'var(--dim)', fontFamily:'inherit',fontSize:'14px',fontWeight:600,cursor:'pointer',textAlign:'left',width:'100%',transition:'all .15s' },
+        mstyle:{ flex:'0 0 auto',padding:'7px 12px',borderRadius:'10px',border:'1px solid '+(active?'var(--accent)':'var(--border)'),
+          background:active?'var(--accent)':'var(--surface2)', color:active?'#fff':'var(--text)',
+          fontFamily:'inherit',fontSize:'12.5px',fontWeight:600,cursor:'pointer',whiteSpace:'nowrap' } };
+    });
+    const dom=this.state.dom;
+    const domGradient = `conic-gradient(var(--accent) 0 ${dom.btc}%, var(--accent3) ${dom.btc}% ${dom.btc+dom.eth}%, color-mix(in srgb, var(--dim) 55%, transparent) ${dom.btc+dom.eth}% 100%)`;
+    const domLegend = [ {name:'BTC',pct:dom.btc.toFixed(1),col:'var(--accent)'}, {name:'ETH',pct:dom.eth.toFixed(1),col:'var(--accent3)'}, {name:'Others',pct:dom.others.toFixed(1),col:'color-mix(in srgb,var(--dim) 55%,transparent)'} ];
+    const ls = this.state.ls.map(r=>({...r, longW:r.long+'%'}));
+    const ss = this.state.statSeed || {liq:3e8,oi:2e10,fg:66,btcChg:1.2,liqChg:4,oiChg:1.5};
+    const stats = [
+      {label:'BTC Price', value:this.fPrice(this.state.price), delta:'▲ '+ss.btcChg.toFixed(2)+'%', col:'var(--up)'},
+      {label:lang==='vi'?'Thanh lý 24h':'24h Liquidations', value:this.fUSD(ss.liq), delta:'▼ '+ss.liqChg.toFixed(1)+'%', col:'var(--down)'},
+      {label:'Open Interest', value:this.fUSD(ss.oi), delta:'▲ '+ss.oiChg.toFixed(2)+'%', col:'var(--up)'},
+      {label:'Fear & Greed', value:ss.fg, delta:lang==='vi'?'Tham lam':'Greed', col:'var(--accent2)'},
+    ];
+    const funding = this.state.funding.map(f=>({ sym:f.sym, rateFmt:(f.rate>=0?'+':'')+(f.rate*100).toFixed(4)+'%', col:f.rate>=0?'var(--up)':'var(--down)', nextFmt:this.fCountdown(f.next) }));
+    const sideTag = (pos)=>({ buy:{tagBg:'rgba(26,217,154,.16)',tagCol:'var(--up)',bg:'color-mix(in srgb,var(--up) 7%,transparent)',brd:'rgba(26,217,154,.18)'},
+      long:{tagBg:'rgba(26,217,154,.16)',tagCol:'var(--up)',bg:'color-mix(in srgb,var(--up) 7%,transparent)',brd:'rgba(26,217,154,.18)'},
+      sell:{tagBg:'rgba(255,91,120,.16)',tagCol:'var(--down)',bg:'color-mix(in srgb,var(--down) 7%,transparent)',brd:'rgba(255,91,120,.18)'},
+      short:{tagBg:'rgba(255,91,120,.16)',tagCol:'var(--down)',bg:'color-mix(in srgb,var(--down) 7%,transparent)',brd:'rgba(255,91,120,.18)'} }[pos]);
+    const liqFmt = this.state.liq.map(l=>({ ...l, ...sideTag(l.side), usd:this.fUSD(l.usd) }));
+    const whalesFmt = this.state.whales.map(w=>({ ...w, ...sideTag(w.side), usd:this.fUSD(w.usd) }));
+    const faqEn = [
+      {icon:'❓',q:'What is Sonar?',a:'A free real-time crypto paper-trading and perp simulation platform to practice leverage trading and monitor global market indicators without risking capital.'},
+      {icon:'🔥',q:'How does the Liquidation Heatmap work?',a:'It tracks price points where large leveraged positions are likely to be liquidated — high-liquidity zones that often act as strong support and resistance.'},
+      {icon:'🐳',q:'What are Whale Alerts?',a:'Large transaction flows across spot and futures of top exchanges. Institutional orders can drive short-term volatility and hint at market direction.'},
+      {icon:'🎯',q:'Is Paper Trading free?',a:'Yes — 100% free, no signup. You get $100,000 simulated USDT, leverage up to 125x, and a realistic slippage engine on live pricing.'},
+    ];
+    const faqVi = [
+      {icon:'❓',q:'Sonar là gì?',a:'Nền tảng giao dịch thử và mô phỏng phái sinh crypto thời gian thực miễn phí, giúp luyện đòn bẩy và theo dõi chỉ báo thị trường mà không cần vốn thật.'},
+      {icon:'🔥',q:'Bản đồ nhiệt thanh lý hoạt động ra sao?',a:'Theo dõi các mức giá nơi vị thế đòn bẩy lớn dễ bị thanh lý — vùng thanh khoản cao thường đóng vai trò hỗ trợ/kháng cự mạnh.'},
+      {icon:'🐳',q:'Cảnh báo cá voi là gì?',a:'Dòng giao dịch lớn trên spot và futures của các sàn lớn. Lệnh tổ chức có thể tạo biến động ngắn hạn và gợi ý hướng đi thị trường.'},
+      {icon:'🎯',q:'Giao dịch thử có miễn phí?',a:'Có — 100% miễn phí, không cần đăng ký. Bạn nhận 100.000 USDT mô phỏng, đòn bẩy tới 125x và bộ mô phỏng trượt giá thực tế.'},
+    ];
+    // ===== WHALE FLOW DASHBOARD =====
+    const WH=React.createElement;
+    const wtab=this.state.whaleTab, wcoin=this.state.whaleCoin, wtype=this.state.whaleType;
+    const passC=(c)=> wcoin==='all'||c===wcoin;
+    const wtabStyle=(on)=>({padding:'10px 2px',border:'none',background:'transparent',cursor:'pointer',fontFamily:'inherit',fontSize:'13.5px',fontWeight:700,whiteSpace:'nowrap',color:on?'var(--accent)':'var(--dim)',borderBottom:'2px solid '+(on?'var(--accent)':'transparent')});
+    const wselStyle={fontFamily:'inherit',fontSize:'13px',fontWeight:600,color:'var(--text)',background:'var(--surface2)',border:'1px solid var(--border)',borderRadius:'10px',padding:'8px 12px',cursor:'pointer',outline:'none'};
+    const coinOpts=[{v:'all',label:t.allCoins}].concat(this.SYMS.map(s=>({v:s,label:s})));
+    let typeOpts; if(wtab==='transfers') typeOpts=[{v:'all',label:t.allTypes},{v:'deposit',label:t.deposit},{v:'withdraw',label:t.withdraw},{v:'transfer',label:t.transfer}]; else if(wtab==='holdings') typeOpts=[{v:'all',label:t.allTypes}]; else typeOpts=[{v:'all',label:t.allTypes},{v:'buy',label:t.buy},{v:'sell',label:t.sell}];
+    const mkSel=(val,onCh,opts)=>WH('select',{value:val,onChange:onCh,style:wselStyle}, opts.map(o=>WH('option',{key:o.v,value:o.v,style:{background:'#0b201b',color:'#e8fff8'}},o.label)));
+    const filtersEl=WH('div',{style:{display:'flex',gap:'10px',flexWrap:'wrap'}},[ mkSel(wcoin,(e)=>this.setState({whaleCoin:e.target.value}),coinOpts), (wtab!=='holdings'? mkSel(wtype,(e)=>this.setState({whaleType:e.target.value}),typeOpts): null) ]);
+    const dirCol=(d)=> d==='up'?'var(--up)':d==='down'?'var(--down)':'var(--accent)';
+    const badge=(txt,d)=>WH('span',{style:{fontSize:'10.5px',fontWeight:700,padding:'4px 8px',borderRadius:'6px',textTransform:'uppercase',justifySelf:'start',background:d==='up'?'color-mix(in srgb,var(--up) 16%,transparent)':d==='down'?'color-mix(in srgb,var(--down) 16%,transparent)':'var(--surface2)',color:dirCol(d)}},txt);
+    const mono=(txt,st)=>WH('span',{style:Object.assign({fontFamily:"'JetBrains Mono',monospace",fontSize:'12.5px'},st||{})},txt);
+    const dimc=(txt,st)=>WH('span',{style:Object.assign({fontSize:'12px',color:'var(--dim)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'},st||{})},txt);
+    const exChip=(n,big)=>{ const b=this.exBrand(n); const s=big?22:18; return WH('span',{style:{display:'inline-flex',alignItems:'center',gap:'7px',minWidth:0}},[WH('span',{key:'l',style:{width:s+'px',height:s+'px',borderRadius:'6px',background:b.bg,color:b.fg,fontSize:(big?11:10)+'px',fontWeight:800,display:'grid',placeItems:'center',flex:'0 0 auto'}},b.letter),WH('span',{key:'n',style:{fontSize:(big?'13.5px':'12px'),fontWeight:big?700:400,color:big?'var(--text)':'var(--dim)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}},n)]); };
+    const Rw=(cols,cells,key)=>WH('div',{key,style:{display:'grid',gridTemplateColumns:cols,gap:'12px',padding:'12px 18px',alignItems:'center',borderBottom:'1px solid var(--border)'}},cells);
+    const Hd=(cols,labels)=>WH('div',{style:{display:'grid',gridTemplateColumns:cols,gap:'12px',padding:'12px 18px',borderBottom:'1px solid var(--border)',position:'sticky',top:0,background:'var(--bg2)',fontSize:'10px',color:'var(--faint)',textTransform:'uppercase',letterSpacing:'.06em',zIndex:1}},labels.map((l,i)=>WH('span',{key:i,style:{textAlign:l.r?'right':'left'}},l.t)));
+    const fAmt=(v,c)=> (v>=1?v.toFixed(2):v.toFixed(4))+' '+c;
+    let panelEl;
+    if(wtab==='transfers'){ const cols='86px .5fr 1.5fr 1fr 1fr .55fr'; const rows=(this.state.transfers||[]).filter(x=>passC(x.coin)&&(wtype==='all'||x.kind===wtype)).map(x=>{ const d=x.kind==='withdraw'?'up':x.kind==='deposit'?'down':'neutral'; return Rw(cols,[badge(({deposit:t.deposit,withdraw:t.withdraw,transfer:t.transfer})[x.kind],d),mono(x.coin,{fontWeight:600}),dimc(x.from+'  →  '+x.to),mono(fAmt(x.amt,x.coin),{textAlign:'right'}),mono(this.fUSD(x.usd),{textAlign:'right',fontWeight:700,color:dirCol(d)}),mono(this.ago(x.ts),{textAlign:'right',color:'var(--faint)',fontSize:'11.5px'})],x.id); }); panelEl=WH('div',null,[Hd(cols,[{t:'Type'},{t:'Coin'},{t:t.from+' → '+t.to},{t:t.amount,r:1},{t:t.value,r:1},{t:t.time,r:1}]),...rows]); }
+    else if(wtab==='taker'){ const cols='68px .5fr .8fr 1fr .9fr 1fr .55fr'; const rows=(this.state.taker||[]).filter(x=>passC(x.coin)&&(wtype==='all'||x.side===wtype)).map(x=>{ const d=x.side==='buy'?'up':'down'; return Rw(cols,[badge(x.side==='buy'?t.buy:t.sell,d),mono(x.coin,{fontWeight:600}),exChip(x.ex),mono(this.fPrice(x.price),{textAlign:'right'}),mono(fAmt(x.size,x.coin),{textAlign:'right'}),mono(this.fUSD(x.usd),{textAlign:'right',fontWeight:700,color:dirCol(d)}),mono(this.ago(x.ts),{textAlign:'right',color:'var(--faint)',fontSize:'11.5px'})],x.id); }); panelEl=WH('div',null,[Hd(cols,[{t:t.side},{t:'Coin'},{t:t.exchange},{t:t.priceL,r:1},{t:t.amount,r:1},{t:t.value,r:1},{t:t.time,r:1}]),...rows]); }
+    else if(wtab==='limit'){ const cols='68px .5fr .8fr 1fr .9fr 1fr .6fr'; const rows=(this.state.limitO||[]).filter(x=>passC(x.coin)&&(wtype==='all'||(x.side==='bid'?'buy':'sell')===wtype)).map(x=>{ const d=x.side==='bid'?'up':'down'; return Rw(cols,[badge(x.side==='bid'?t.bid:t.ask,d),mono(x.coin,{fontWeight:600}),exChip(x.ex),mono(this.fPrice(x.price),{textAlign:'right'}),mono(fAmt(x.size,x.coin),{textAlign:'right'}),mono(this.fUSD(x.usd),{textAlign:'right',fontWeight:700,color:dirCol(d)}),mono((x.dist>=0?'+':'')+x.dist.toFixed(2)+'%',{textAlign:'right',color:'var(--faint)'})],x.id); }); panelEl=WH('div',null,[Hd(cols,[{t:t.side},{t:'Coin'},{t:t.exchange},{t:t.priceL,r:1},{t:t.amount,r:1},{t:t.value,r:1},{t:t.distance,r:1}]),...rows]); }
+    else { const cols='1.3fr 1fr 1fr 1fr .7fr'; const rows=(this.state.holdings||[]).map(x=>{ const d=x.change>=0?'up':'down'; return Rw(cols,[WH('span',{style:{minWidth:0}},exChip(x.exch,true)),mono(Math.round(x.btc).toLocaleString()+' BTC',{textAlign:'right'}),mono(Math.round(x.eth).toLocaleString()+' ETH',{textAlign:'right'}),mono(this.fUSD(x.usd),{textAlign:'right',fontWeight:700}),mono((x.change>=0?'+':'')+x.change.toFixed(2)+'%',{textAlign:'right',color:dirCol(d)})],x.exch); }); panelEl=WH('div',null,[Hd(cols,[{t:t.exchange},{t:'BTC',r:1},{t:'ETH',r:1},{t:t.holdingsVal,r:1},{t:t.chg24,r:1}]),...rows]); }
+    const whale={ isTransfers:wtab==='transfers',isTaker:wtab==='taker',isLimit:wtab==='limit',isHoldings:wtab==='holdings',
+      tStyleTransfers:wtabStyle(wtab==='transfers'),tStyleTaker:wtabStyle(wtab==='taker'),tStyleLimit:wtabStyle(wtab==='limit'),tStyleHoldings:wtabStyle(wtab==='holdings'),
+      setTransfers:()=>this.setState({whaleTab:'transfers',whaleType:'all'}),setTaker:()=>this.setState({whaleTab:'taker',whaleType:'all'}),setLimit:()=>this.setState({whaleTab:'limit',whaleType:'all'}),setHoldings:()=>this.setState({whaleTab:'holdings',whaleType:'all'}),
+      filtersEl, panelEl };
+    const sideBtn=(sel,pad,rad)=>{ const mk=(on,up)=>({ flex:1,padding:pad,borderRadius:rad,border:'1px solid '+(on?(up?'var(--up)':'var(--down)'):'var(--border)'), background:on?('color-mix(in srgb,'+(up?'var(--up)':'var(--down)')+' 14%,transparent)'):'var(--surface2)', color:on?(up?'var(--up)':'var(--down)'):'var(--dim)', fontFamily:'inherit',fontWeight:700,cursor:'pointer',fontSize:'14px' });
+      return { longStyle:mk(sel==='long',true), shortStyle:mk(sel==='short',false) }; };
+    // ===== TRADING TERMINAL =====
+    const price = this.state.price, tpos = this.state.paperPos;
+    const tlev=this.state.paperLev, mm=this.state.marginMode, oTab=this.state.orderTab, oType=this.state.orderType;
+    const maxQty=this.state.paperBal*tlev/price, qtyv=this.state.paperQty||0;
+    let h24=price,l24=price,v24=0,chg=0;
+    if(this.state.liveOn && this.state.liveStats){ const s=this.state.liveStats; h24=s.high; l24=s.low; v24=s.vol; chg=s.chg; }
+    else { const cand=this.state.candles||[]; if(cand.length){ h24=Math.max(...cand.map(c=>c.h)); l24=Math.min(...cand.map(c=>c.l)); v24=cand.reduce((a,c)=>a+c.v,0)*1000; chg=(price-cand[0].o)/cand[0].o*100; } }
+    const tabBtn2=(on)=>({ flex:1,padding:'11px',border:'none',cursor:'pointer',fontFamily:'inherit',fontSize:'14px',fontWeight:700, background:'transparent', color:on?'var(--text)':'var(--dim)', borderBottom:'2px solid '+(on?'var(--accent)':'transparent') });
+    const segBtn=(on)=>({ flex:1,padding:'8px',borderRadius:'8px',border:'none',cursor:'pointer',fontFamily:'inherit',fontSize:'12.5px',fontWeight:600, background:on?'var(--surface2)':'transparent', color:on?'var(--accent)':'var(--dim)' });
+    let asks, bids;
+    const barA=(w)=>({position:'absolute',right:0,top:0,bottom:0,width:w.toFixed(1)+'%',background:'color-mix(in srgb,var(--down) 13%,transparent)'});
+    const barB=(w)=>({position:'absolute',right:0,top:0,bottom:0,width:w.toFixed(1)+'%',background:'color-mix(in srgb,var(--up) 13%,transparent)'});
+    if(this.state.liveOn && this.state.liveBook && (this.state.liveBook.asks||[]).length){
+      const grp=this.state.bookGroup||0.1; const dec = grp<1 ? 1 : 0; const N=13;
+      const askMap=new Map(), bidMap=new Map();
+      (this.state.liveBook.asks||[]).forEach(l=>{ const p=+l[0], q=+l[1]; const b=(Math.ceil(p/grp-1e-9)*grp).toFixed(2); askMap.set(b,(askMap.get(b)||0)+q); });
+      (this.state.liveBook.bids||[]).forEach(l=>{ const p=+l[0], q=+l[1]; const b=(Math.floor(p/grp+1e-9)*grp).toFixed(2); bidMap.set(b,(bidMap.get(b)||0)+q); });
+      const askStart=Math.ceil(price/grp-1e-9)*grp, bidStart=Math.floor(price/grp+1e-9)*grp;
+      const la=[], lbd=[];
+      for(let i=0;i<N;i++){ const p=askStart+i*grp; la.push({pr:p, sz:askMap.get(p.toFixed(2))||0}); }
+      for(let i=0;i<N;i++){ const p=bidStart-i*grp; lbd.push({pr:p, sz:bidMap.get(p.toFixed(2))||0}); }
+      let sa=0; la.forEach(a=>{sa+=a.sz; a.sum=sa;}); let sb=0; lbd.forEach(b=>{sb+=b.sz; b.sum=sb;});
+      const mx=Math.max(sa,sb)||1;
+      asks=la.map(a=>({prFmt:a.pr.toFixed(dec),szFmt:a.sz.toFixed(4),sumFmt:a.sum.toFixed(3),barStyle:barA(a.sum/mx*100)})).reverse();
+      bids=lbd.map(b=>({prFmt:b.pr.toFixed(dec),szFmt:b.sz.toFixed(4),sumFmt:b.sum.toFixed(3),barStyle:barB(b.sum/mx*100)}));
+    } else {
+      asks=(this.state.orderbook.asks||[]).map(a=>({ prFmt:a.pr.toFixed(1), szFmt:a.sz.toFixed(4), sumFmt:a.sum.toFixed(4), barStyle:barA(a.w||0) }));
+      bids=(this.state.orderbook.bids||[]).map(b=>({ prFmt:b.pr.toFixed(1), szFmt:b.sz.toFixed(4), sumFmt:b.sum.toFixed(4), barStyle:barB(b.w||0) }));
+    }
+    let posRow={}, hasPos=!!tpos;
+    if(tpos){ const dir=tpos.side==='long'?1:-1; const pnl=tpos.size*(price-tpos.entry)*dir; const margin=tpos.size*tpos.entry/tpos.lev; const roe=margin?pnl/margin*100:0; const lq=tpos.side==='long'?tpos.entry*(1-1/tpos.lev):tpos.entry*(1+1/tpos.lev); const pcol=pnl>=0?'var(--up)':'var(--down)';
+      posRow={ sideLabel:tpos.side==='long'?'LONG':'SHORT', lev:tpos.lev+'x',
+        sideBadge:{ fontSize:'10px',fontWeight:800,letterSpacing:'.04em',padding:'2px 7px',borderRadius:'5px',textTransform:'uppercase', background:tpos.side==='long'?'color-mix(in srgb,var(--up) 16%,transparent)':'color-mix(in srgb,var(--down) 16%,transparent)', color:tpos.side==='long'?'var(--up)':'var(--down)' },
+        sizeSigned:(dir>0?'':'-')+tpos.size.toFixed(4), entry:this.fPrice(tpos.entry).replace('$',''), mark:this.fPrice(price).replace('$',''), liq:this.fPrice(lq).replace('$',''), margin:this.fPrice(margin), pnlUsd:(pnl>=0?'+':'')+pnl.toFixed(2)+' USDT', roe:(roe>=0?'+':'')+roe.toFixed(2)+'%', pnlStyle:{fontFamily:"'JetBrains Mono',monospace",fontWeight:700,fontSize:'13px',color:pcol}, sizeStyle:{fontFamily:"'JetBrains Mono',monospace",fontSize:'13px',fontWeight:600,color:tpos.side==='long'?'var(--up)':'var(--down)'} };
+    }
+    const openSide=(side)=>this.setState(s=>{ const q=(s.paperQty>0?s.paperQty:0.1); return {paperPos:{side, entry:s.price, lev:s.paperLev, size:q}}; });
+    const term = {
+      markPrice:this.fPrice(price).replace('$',''), chgFmt:(chg>=0?'+':'')+chg.toFixed(2)+'%',
+      chgStyle:{fontFamily:"'JetBrains Mono',monospace",fontWeight:700,fontSize:'13px',color:chg>=0?'var(--up)':'var(--down)'},
+      markStyle:{fontFamily:"'JetBrains Mono',monospace",fontWeight:800,fontSize:'22px',color:chg>=0?'var(--up)':'var(--down)'},
+      h24high:Math.round(h24).toLocaleString(), h24low:Math.round(l24).toLocaleString(), h24vol:(v24/1000).toFixed(1)+'K',
+      funding:'0.0100%', countdown:this.fCountdown(8*3600-(this.state.tick*1.4)%(8*3600)),
+      levBadge:tlev+'x', marginMode:mm, avail:this.fPrice(this.state.paperBal),
+      lev:tlev, setLev:(e)=>this.setState({paperLev:+e.target.value}),
+      limitPrice:this.state.limitPrice, setLimit:(e)=>this.setState({limitPrice:+e.target.value||0}),
+      qty:qtyv.toFixed(4), setQty:(e)=>this.setState({paperQty:Math.max(0,+e.target.value||0)}),
+      pct:this.state.paperPct, setPct:(e)=>{ const v=+e.target.value; this.setState({paperPct:v, paperQty:+(maxQty*v/100).toFixed(4)}); },
+      cost:this.fPrice(qtyv*price/tlev), maxQty:maxQty.toFixed(3),
+      liqLong:this.fPrice(price*(1-1/tlev)).replace('$',''), liqShort:this.fPrice(price*(1+1/tlev)).replace('$',''),
+      asks, bids, mid:this.fPrice(price).replace('$',''), midStyle:{fontFamily:"'JetBrains Mono',monospace",fontWeight:800,fontSize:'18px',color:chg>=0?'var(--up)':'var(--down)'}, bookSrc: this.state.liveOn ? '● Binance live' : '● demo data', bookGroup:String(this.state.bookGroup||0.1), setGroup:(e)=>this.setState({bookGroup:parseFloat(e.target.value)||0.1}),
+      openTabStyle:tabBtn2(oTab==='Open'), closeTabStyle:tabBtn2(oTab==='Close'), setOpen:()=>this.setState({orderTab:'Open'}), setClose:()=>this.setState({orderTab:'Close'}),
+      limitStyle:segBtn(oType==='Limit'), marketStyle:segBtn(oType==='Market'), setLimitType:()=>this.setState({orderType:'Limit'}), setMarketType:()=>this.setState({orderType:'Market'}),
+      buyLong:()=>openSide('long'), sellShort:()=>openSide('short'),
+      hasPos, noPos:!hasPos, posRow, posCount:hasPos?1:0,
+      closePos:()=>this.setState(s=>{ if(!s.paperPos) return {}; const dir=s.paperPos.side==='long'?1:-1; const p=s.paperPos.size*(s.price-s.paperPos.entry)*dir; return {paperBal:Math.round(s.paperBal+p), paperPos:null}; }),
+      reset:()=>this.setState({paperBal:100000, paperPos:null, paperPct:0, paperQty:0.2}),
+      chartRef:this.chartRef,
+      tickers:(this.state.tickers||[]).map(tk=>({ s:tk.s, pFmt: tk.p>=100? Math.round(tk.p).toLocaleString() : tk.p>=1? tk.p.toFixed(2): tk.p.toFixed(3), chFmt:(tk.ch>=0?'+':'')+tk.ch.toFixed(2)+'%', chStyle:{fontFamily:"'JetBrains Mono',monospace",fontSize:'11.5px',fontWeight:600,color:tk.ch>=0?'var(--up)':'var(--down)'} })),
+    };
+    // Sparkline
+    const ph = this.state.priceHist; let sparkPts='', sparkUp=true;
+    if(ph.length>1){ const min=Math.min(...ph), max=Math.max(...ph), rng=(max-min)||1; sparkPts = ph.map((v,i)=>`${(i/(ph.length-1)*100).toFixed(2)},${(38-(v-min)/rng*36).toFixed(2)}`).join(' '); sparkUp = ph[ph.length-1]>=ph[0]; }
+    // Calculator
+    const c = this.state.calc; const cdir = c.side==='long'?1:-1;
+    const cLiq = c.side==='long'? c.entry*(1-1/c.lev) : c.entry*(1+1/c.lev);
+    const cPnl = c.margin*((c.target-c.entry)/c.entry*c.lev*cdir); const cRoe = (c.target-c.entry)/c.entry*c.lev*cdir*100;
+    const setCalc=(k)=>(e)=>this.setState(s=>({calc:{...s.calc,[k]:k==='side'?e:(+e.target.value||0)}}));
+    const calc = { ...c, liqFmt:this.fPrice(cLiq), posVal:this.fPrice(c.margin*c.lev), pnlFmt:(cPnl>=0?'+':'')+this.fPrice(Math.abs(cPnl)).replace('$','$'), pnlStyle:{fontFamily:"'JetBrains Mono',monospace",fontSize:'36px',fontWeight:800,color:cPnl>=0?'var(--up)':'var(--down)'}, roe:(cRoe>=0?'+':'')+cRoe.toFixed(1)+'%',
+      setEntry:setCalc('entry'), setLev:setCalc('lev'), setMargin:setCalc('margin'), setTarget:setCalc('target'), pickLong:()=>this.setState(s=>({calc:{...s.calc,side:'long'}})), pickShort:()=>this.setState(s=>({calc:{...s.calc,side:'short'}})), ...sideBtn(c.side,'12px','12px') };
+    // News
+    const tagStyle={ bull:{c:'var(--up)',b:'rgba(26,217,154,.16)',l:lang==='vi'?'Tăng':'Bullish'}, bear:{c:'var(--down)',b:'rgba(255,91,120,.16)',l:lang==='vi'?'Giảm':'Bearish'}, neutral:{c:'var(--accent)',b:'rgba(45,155,255,.16)',l:lang==='vi'?'Trung lập':'Neutral'} };
+    const news = this.NEWS.map(n=>({ src:n.src, time:n.time, title:lang==='vi'?n.vi:n.en, tagCol:tagStyle[n.tag].c, tagBg:tagStyle[n.tag].b, tagLabel:tagStyle[n.tag].l }));
+    // Analysis
+    const rsi=this.state.rsi||60; const p=this.state.price;
+    const indicators=[
+      {label:'RSI (14)', value:rsi, sub:rsi>70?'Overbought':rsi<30?'Oversold':(lang==='vi'?'Trung tính':'Neutral'), col:rsi>70?'var(--down)':rsi<30?'var(--up)':'var(--accent)'},
+      {label:'MACD', value:(lang==='vi'?'Tăng':'Bullish'), sub:'12/26/9', col:'var(--up)'},
+      {label:lang==='vi'?'Xu hướng':'Trend', value:(lang==='vi'?'Tăng':'Uptrend'), sub:'4H · 1D', col:'var(--up)'},
+      {label:lang==='vi'?'Biến động':'Volatility', value:(this.state.vol||2.8).toFixed(1)+'%', sub:'24h', col:'var(--accent3)'},
+    ];
+    const lvlStyle={ res:{col:'var(--down)',bg:'color-mix(in srgb,var(--down) 7%,transparent)',brd:'rgba(255,91,120,.18)'}, sup:{col:'var(--up)',bg:'color-mix(in srgb,var(--up) 7%,transparent)',brd:'rgba(26,217,154,.18)'}, now:{col:'var(--accent)',bg:'var(--surface2)',brd:'var(--border2)'} };
+    const levels=[
+      {k:'R2',v:this.fPrice(p*1.045),t:'res'},{k:'R1',v:this.fPrice(p*1.022),t:'res'},
+      {k:lang==='vi'?'Giá':'Price',v:this.fPrice(p),t:'now'},
+      {k:'S1',v:this.fPrice(p*0.978),t:'sup'},{k:'S2',v:this.fPrice(p*0.955),t:'sup'},
+    ].map(l=>({ ...l, ...lvlStyle[l.t] }));
+    // Volume
+    const volTotal=this.VOL.reduce((a,b)=>a+b.vol,0);
+    const volume=this.VOL.map(v=>({ name:v.name, lb:this.exBrand(v.name).bg, lf:this.exBrand(v.name).fg, ll:this.exBrand(v.name).letter, volFmt:this.fUSD(v.vol), share:v.share, shareW:v.share+'%', change:(v.change>=0?'+':'')+v.change+'%', col:v.change>=0?'var(--up)':'var(--down)' }));
+    // Spreads
+    const soff=this.state.spreadOff||[1,1,1,1,1];
+    const spreadEx=this.EXCH.concat(['Coinbase']).map((e,i)=>({ exch:e, price:this.state.price*soff[i] }));
+    const sMin=Math.min(...spreadEx.map(s=>s.price)), sMax=Math.max(...spreadEx.map(s=>s.price));
+    const spreads=spreadEx.map(s=>({ exch:s.exch, lb:this.exBrand(s.exch).bg, lf:this.exBrand(s.exch).fg, ll:this.exBrand(s.exch).letter, price:this.fPrice(s.price), col:s.price===sMin?'var(--up)':s.price===sMax?'var(--down)':'var(--dim)', mark:s.price===sMin?(lang==='vi'?'Rẻ nhất':'Lowest'):s.price===sMax?(lang==='vi'?'Cao nhất':'Highest'):'—' }));
+    const spreadGap=((sMax-sMin)/sMin*100).toFixed(3)+'%';
+    const spreadAbs=this.fPrice(sMax-sMin);
+    // Leaderboard / ranking
+    const medals=['🥇','🥈','🥉'];
+    const leaders=this.LEADERS.map((l,i)=>({ rank:i+1, badge:i<3?medals[i]:'#'+(i+1), name:l.name, initials:l.name.slice(0,2).toUpperCase(), roi:'+'+l.roi+'%', win:l.win+'%', trades:l.trades, pnl:this.fUSD(l.pnl), top3:i<3, rankCol:i===0?'#ffd24a':i===1?'#c9d4e8':i===2?'#e0925a':'var(--dim)' }));
+    const podium=[{...leaders[1],podOffset:'28px'},{...leaders[0],podOffset:'0px'},{...leaders[2],podOffset:'44px'}];
+    return {
+      theme, t, rootStyle,
+      funding, liqFmt, whalesFmt, faq: lang==='vi'?faqVi:faqEn,
+      news, indicators, levels, volume, volTotalFmt:this.fUSD(volTotal), spreads, spreadGap, spreadAbs, leaders, podium,
+      payback: this.PAYBACK.map(p2=>({ exch:p2.exch, lb:this.exBrand(p2.exch).bg, lf:this.exBrand(p2.exch).fg, ll:this.exBrand(p2.exch).letter, rate:p2.rate, desc:lang==='vi'?p2.vi:p2.en })),
+      isWhales:page==='whales', isPaper:page==='paper', isCalc:page==='calculator',
+      isNews:page==='news', isAnalysis:page==='analysis', isVolume:page==='volume', isSpreads:page==='spreads',
+      isLeaderboard:page==='leaderboard', isRanking:page==='ranking', isPayback:page==='payback', isAbout:page==='about',
+      wfeedFmt:null, whale, term, calc, sparkPts, sparkCol: sparkUp?'var(--up)':'var(--down)',
+      areaRef:this.areaRef, volRef:this.volRef, rsiRef:this.rsiRef, rsiVal:(this.state.klines&&this.state.klines.length>15)?String(Math.round(this.rsiOf(this.state.klines.map(k=>k.c)))):'—',
+      langLabel: lang==='en'?'EN':'VI',
+      themeIcon: dark?'☀':'☾',
+      toggleLang:()=>this.setState(s=>({lang:s.lang==='en'?'vi':'en'})),
+      toggleTheme:()=>this.setState(s=>({theme:s.theme==='dark'?'light':'dark'})),
+      goDash:()=>this.setState({page:'dashboard'}),
+      goPaper:()=>this.setState({page:'paper'}),
+      goWhales:()=>this.setState({page:'whales'}),
+      nav,
+      isDash: page==='dashboard',
+      domGradient, domBtc:dom.btc.toFixed(1), domLegend,
+      priceFmt:this.fPrice(this.state.price),
+      heatmap:this.state.heatmap, ls, stats,
+    };
+  }
+}
+</script>
+</body>
+</html>
